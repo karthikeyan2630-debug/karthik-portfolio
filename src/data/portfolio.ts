@@ -33,7 +33,7 @@ export const PROFILE = {
   github: 'https://github.com/karthikeyan2630-debug',
   linkedin: 'https://www.linkedin.com/in/karthi-keyan-744638343',
   resumeUrl: '/resume/Resume_karthik.docx',
-  photoUrl: '/images/me.JPG',
+  photoUrl: '/images/me-cutout.png',
 };
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
