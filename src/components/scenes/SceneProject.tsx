@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import type { PortfolioProject } from '../../data/portfolio';
 import { LaptopFrame, PhoneFrame } from '../DeviceFrames';
+import SceneDecor from '../SceneDecor';
 
 interface SceneProjectProps {
   project: PortfolioProject;
@@ -19,6 +20,7 @@ export default function SceneProject({
 }: SceneProjectProps) {
   return (
     <div className="zi-scene-inner zi-project-layout">
+      <SceneDecor />
       <div className="zi-project-header">
         <div>
           <p className="zi-eyebrow zi-reveal-item">

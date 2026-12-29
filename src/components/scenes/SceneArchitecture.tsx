@@ -1,3 +1,5 @@
+import SceneDecor from '../SceneDecor';
+
 const LAYERS = [
   {
     id: 'interface',
@@ -22,6 +24,7 @@ const LAYERS = [
 export default function SceneArchitecture() {
   return (
     <div className="zi-scene-inner zi-arch-layout">
+      <SceneDecor />
       <div className="zi-arch-header">
         <p className="zi-eyebrow zi-reveal-item">04 / UNDER THE SURFACE · BINGO-AI</p>
         <h2 className="zi-section-title zi-reveal-line">Three separated layers.</h2>

@@ -1687,3 +1687,88 @@ button {
     transition: none;
   }
 }
+
+/* =========================================================
+   SHARED SCENE BACKGROUND DECOR (SCENES 2–7)
+   ========================================================= */
+.zi-scene-inner > *:not(.zi-scene-decor):not(.zi-hero-backdrop) {
+  position: relative;
+  z-index: 1;
+}
+
+.zi-scene-decor {
+  position: absolute;
+  inset: -4rem -8vw;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.zi-decor-wave {
+  position: absolute;
+  border-radius: 44% 56% 62% 38% / 48% 42% 58% 52%;
+  filter: blur(2px);
+}
+
+.zi-decor-wave--tl {
+  width: 340px;
+  height: 280px;
+  top: -70px;
+  left: -80px;
+  background: linear-gradient(135deg, rgba(53, 213, 242, 0.24) 0%, rgba(135, 59, 255, 0.2) 100%);
+}
+
+.zi-decor-wave--br {
+  width: 420px;
+  height: 320px;
+  bottom: -90px;
+  right: -90px;
+  background: linear-gradient(135deg, rgba(220, 203, 255, 0.55) 0%, rgba(53, 213, 242, 0.28) 100%);
+}
+
+.zi-decor-orb--tr {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  top: 40px;
+  right: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 223, 255, 0.8) 0%, rgba(37, 139, 255, 0.16) 70%, transparent 100%);
+}
+
+.zi-scene-decor--dark .zi-decor-wave--tl {
+  background: linear-gradient(135deg, rgba(53, 213, 242, 0.2) 0%, rgba(135, 59, 255, 0.24) 100%);
+}
+
+.zi-scene-decor--dark .zi-decor-wave--br {
+  background: linear-gradient(135deg, rgba(135, 59, 255, 0.26) 0%, rgba(37, 139, 255, 0.22) 100%);
+}
+
+.zi-scene-decor--dark .zi-decor-orb--tr {
+  background: radial-gradient(circle, rgba(53, 213, 242, 0.25) 0%, transparent 72%);
+}
+
+.zi-dot-matrix--scene-tr {
+  top: 28px;
+  right: 12%;
+  width: 66px;
+  height: 36px;
+}
+
+.zi-dot-matrix--scene-bl {
+  bottom: 36px;
+  left: 6%;
+  width: 66px;
+  height: 36px;
+}
+
+.zi-star--scene-1 {
+  top: 84px;
+  left: 46%;
+}
+
+.zi-star--scene-2 {
+  bottom: 72px;
+  right: 22%;
+  font-size: 16px;
+}

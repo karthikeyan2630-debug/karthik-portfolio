@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { PROFILE } from '../../data/portfolio';
 import ContactForm from '../UI/ContactForm';
+import SceneDecor from '../SceneDecor';
 
 export default function SceneContact() {
   const [showForm, setShowForm] = useState(false);
 
   return (
     <div className="zi-scene-inner zi-contact-layout">
+      <SceneDecor variant="dark" />
       <div className="zi-contact-top">
         <p className="zi-eyebrow zi-eyebrow--dark zi-reveal-item">07 / CONTACT</p>
         <h2 className="zi-contact-headline zi-reveal-line">Let&apos;s build yours next.</h2>

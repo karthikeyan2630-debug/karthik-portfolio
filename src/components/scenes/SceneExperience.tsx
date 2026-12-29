@@ -4,6 +4,7 @@ import {
   PORTFOLIO_PROJECTS,
   TOOLS_LIST,
 } from '../../data/portfolio';
+import SceneDecor from '../SceneDecor';
 
 export default function SceneExperience() {
   const [selectedTool, setSelectedTool] = useState<string | null>(null);
@@ -19,6 +20,7 @@ export default function SceneExperience() {
 
   return (
     <div className="zi-scene-inner zi-exp-layout">
+      <SceneDecor />
       <div className="zi-exp-header">
         <p className="zi-eyebrow zi-reveal-item">06 / EXPERIENCE &amp; TOOLS</p>
         <h2 className="zi-section-title zi-reveal-line">Where I&apos;ve worked &amp; what I use.</h2>
