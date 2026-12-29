@@ -194,12 +194,16 @@ button {
 }
 
 .zi-scene--light {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(22, 40, 76, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
   color: var(--text);
 }
 
 .zi-scene--dark {
-  background: var(--text);
+  background-color: var(--navy);
+  background-image: radial-gradient(rgba(255, 181, 71, 0.1) 1px, transparent 1px);
+  background-size: 28px 28px;
   color: var(--bg);
 }
 
@@ -209,6 +213,13 @@ button {
   margin: 0 auto;
   padding: var(--s4) var(--s3);
   position: relative;
+  border-left: 1px solid rgba(22, 40, 76, 0.07);
+  border-right: 1px solid rgba(22, 40, 76, 0.07);
+}
+
+.zi-scene--dark .zi-scene-inner {
+  border-left-color: rgba(247, 247, 248, 0.08);
+  border-right-color: rgba(247, 247, 248, 0.08);
 }
 
 .zi-scene-fallback {
