@@ -7,18 +7,18 @@ interface SceneHeroProps {
   onGoSkills: () => void;
 }
 
-function ReactAtomIcon({ size = 18 }: { size?: number }) {
+function ReactAtomIcon({ size = 20 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <circle cx="12" cy="12" r="2.1" fill="currentColor" />
-      <ellipse cx="12" cy="12" rx="10" ry="4.2" stroke="currentColor" strokeWidth="1.6" />
+      <ellipse cx="12" cy="12" rx="10" ry="4.2" stroke="currentColor" strokeWidth="1.7" />
       <ellipse
         cx="12"
         cy="12"
         rx="10"
         ry="4.2"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.7"
         transform="rotate(60 12 12)"
       />
       <ellipse
@@ -27,7 +27,7 @@ function ReactAtomIcon({ size = 18 }: { size?: number }) {
         rx="10"
         ry="4.2"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.7"
         transform="rotate(120 12 12)"
       />
     </svg>
@@ -54,7 +54,7 @@ export default function SceneHero({ onSkipToWork, onGoSkills }: SceneHeroProps) 
 
   return (
     <div className="zi-scene-inner zi-hero-layout">
-      {/* Subtle dotted matrix accents */}
+      {/* Crisp dotted matrix accents */}
       <div className="zi-dot-matrix zi-dot-matrix--top" aria-hidden="true" />
       <div className="zi-dot-matrix zi-dot-matrix--left" aria-hidden="true" />
       <div className="zi-dot-matrix zi-dot-matrix--right" aria-hidden="true" />
@@ -70,12 +70,17 @@ export default function SceneHero({ onSkipToWork, onGoSkills }: SceneHeroProps) 
             <span className="zi-headline-row">
               I build websites in
               <svg className="zi-spark-strokes" viewBox="0 0 36 32" fill="none" aria-hidden="true">
-                <path d="M6 20L10 6M16 23L26 12M19 28L32 24" stroke="#FFB547" strokeWidth="3.2" strokeLinecap="round" />
+                <path
+                  d="M6 20L10 6M16 23L26 12M19 28L32 24"
+                  stroke="#FFB547"
+                  strokeWidth="3.4"
+                  strokeLinecap="round"
+                />
               </svg>
             </span>
             <span className="zi-headline-row">
               <span className="zi-pill-word zi-pill-word--blue">
-                <ReactAtomIcon size={24} />
+                <ReactAtomIcon size={28} />
                 <span>React</span>
               </span>
               <span>and</span>
@@ -132,34 +137,45 @@ export default function SceneHero({ onSkipToWork, onGoSkills }: SceneHeroProps) 
           </div>
         </div>
 
-        {/* Right visual: Gradient organic backdrop + brighter saturated cutout + orbital ring + floating tiles */}
+        {/* Right visual matching exact reference composition */}
         <div className="zi-hero-visual">
+          <div className="zi-dotted-halo" aria-hidden="true" />
           <div className="zi-portrait-blob" aria-hidden="true" />
 
-          {/* Back half of tilted orbital ring */}
-          <svg className="zi-orbit-svg zi-orbit-back" viewBox="0 0 520 340" fill="none" aria-hidden="true">
+          {/* Second yellow spark strokes top-left of portrait */}
+          <svg className="zi-spark-head" viewBox="0 0 42 36" fill="none" aria-hidden="true">
+            <path
+              d="M20 4L28 16M8 15L22 22M6 29L19 28"
+              stroke="#FFB547"
+              strokeWidth="3.6"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          {/* Back arc of diagonal orbital ring */}
+          <svg className="zi-orbit-svg zi-orbit-back" viewBox="0 0 540 360" fill="none" aria-hidden="true">
             <defs>
-              <linearGradient id="orbitGradBack" x1="0%" y1="50%" x2="100%" y2="50%">
+              <linearGradient id="orbitGradBack" x1="0%" y1="60%" x2="100%" y2="30%">
                 <stop offset="0%" stopColor="#873BFF" />
                 <stop offset="50%" stopColor="#258BFF" />
                 <stop offset="100%" stopColor="#35D5F2" />
               </linearGradient>
             </defs>
             <path
-              d="M 48 228 C 20 135, 160 56, 330 78 C 445 92, 496 142, 472 195"
+              d="M 42 268 C 18 190, 145 102, 325 96 C 455 92, 505 128, 488 168"
               stroke="url(#orbitGradBack)"
               strokeWidth="4.5"
               strokeLinecap="round"
-              opacity="0.7"
+              opacity="0.78"
             />
           </svg>
 
-          {/* Curved purple arrow + small tilted laptop */}
+          {/* Curved purple arrow + 3D tilted mini laptop */}
           <svg className="zi-curly-arrow" viewBox="0 0 60 44" fill="none" aria-hidden="true">
             <path
               d="M6 12 C 18 4, 24 22, 16 24 C 10 25, 12 12, 26 14 C 38 16, 46 24, 52 34 M44 33 L53 35 L54 26"
               stroke="#873BFF"
-              strokeWidth="2.4"
+              strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
@@ -169,7 +185,7 @@ export default function SceneHero({ onSkipToWork, onGoSkills }: SceneHeroProps) 
             <div className="zi-mini-lid">
               <span>&lt;/&gt;</span>
             </div>
-            <div className="zi-mini-base" />
+            <div className="zi-mini-deck" />
           </div>
 
           <div className="zi-portrait-wrap zi-portrait-enter">
@@ -180,19 +196,19 @@ export default function SceneHero({ onSkipToWork, onGoSkills }: SceneHeroProps) 
             />
           </div>
 
-          {/* Front half of tilted orbital ring */}
-          <svg className="zi-orbit-svg zi-orbit-front" viewBox="0 0 520 340" fill="none" aria-hidden="true">
+          {/* Front arc of diagonal orbital ring */}
+          <svg className="zi-orbit-svg zi-orbit-front" viewBox="0 0 540 360" fill="none" aria-hidden="true">
             <defs>
-              <linearGradient id="orbitGradFront" x1="0%" y1="50%" x2="100%" y2="50%">
+              <linearGradient id="orbitGradFront" x1="0%" y1="70%" x2="100%" y2="30%">
                 <stop offset="0%" stopColor="#873BFF" />
-                <stop offset="50%" stopColor="#258BFF" />
+                <stop offset="48%" stopColor="#258BFF" />
                 <stop offset="100%" stopColor="#35D5F2" />
               </linearGradient>
             </defs>
             <path
-              d="M 472 195 C 446 254, 295 292, 152 272 C 78 261, 56 244, 48 228"
+              d="M 488 168 C 464 222, 285 288, 122 292 C 66 293, 48 282, 42 268"
               stroke="url(#orbitGradFront)"
-              strokeWidth="5"
+              strokeWidth="5.2"
               strokeLinecap="round"
             />
           </svg>
@@ -205,7 +221,7 @@ export default function SceneHero({ onSkipToWork, onGoSkills }: SceneHeroProps) 
             <span>TS</span>
           </div>
           <div className="zi-float-tile zi-float-tile--react" aria-hidden="true">
-            <ReactAtomIcon size={28} />
+            <ReactAtomIcon size={32} />
           </div>
 
           {/* Yellow 4-point sparkles */}
@@ -224,16 +240,18 @@ export default function SceneHero({ onSkipToWork, onGoSkills }: SceneHeroProps) 
               <span />
               <span />
             </div>
-            <div className="zi-bilzet-card-body">
-              <strong>01 · BILZET</strong>
-              <span className="zi-live-pill">
-                <i aria-hidden="true" />
-                In Progress
-              </span>
-              <ArrowUpRight size={15} className="zi-bilzet-arrow" />
-            </div>
-            <div className="zi-bilzet-bar" aria-hidden="true">
-              <div className="zi-bilzet-bar-fill" />
+            <div className="zi-bilzet-inner">
+              <div className="zi-bilzet-card-body">
+                <strong>01 · BILZET</strong>
+                <span className="zi-live-pill">
+                  <i aria-hidden="true" />
+                  In Progress
+                </span>
+                <ArrowUpRight size={15} className="zi-bilzet-arrow" />
+              </div>
+              <div className="zi-bilzet-bar" aria-hidden="true">
+                <div className="zi-bilzet-bar-fill" />
+              </div>
             </div>
           </button>
         </div>

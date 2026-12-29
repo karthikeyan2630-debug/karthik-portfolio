@@ -259,15 +259,45 @@ export default function App() {
         darkScene={!isStacked && activeScene === 6}
         activeScene={activeScene}
         onGoTop={() => scrollToScene(0, 'scene-hero')}
+        onGoAbout={() => scrollToScene(5, 'scene-experience')}
         onSkipToWork={() => scrollToScene(1, 'scene-project-1')}
         onGoExperience={() => scrollToScene(5, 'scene-experience')}
         onGoContact={() => scrollToScene(6, 'scene-contact')}
       />
 
       <div className="zi-bg-decor" aria-hidden="true">
-        <span className="zi-blob zi-blob--1" />
-        <span className="zi-blob zi-blob--2" />
-        <span className="zi-blob zi-blob--3" />
+        <svg className="zi-corner-wave zi-corner-wave--tl" viewBox="0 0 320 220" fill="none">
+          <defs>
+            <linearGradient id="waveTL" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#873BFF" stopOpacity="0.32" />
+              <stop offset="60%" stopColor="#258BFF" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#35D5F2" stopOpacity="0.16" />
+            </linearGradient>
+          </defs>
+          <path d="M0 0H265C245 48 188 42 152 78C112 118 82 104 42 148C20 172 8 195 0 215V0Z" fill="url(#waveTL)" />
+        </svg>
+
+        <svg className="zi-corner-wave zi-corner-wave--bl" viewBox="0 0 340 240" fill="none">
+          <defs>
+            <linearGradient id="waveBL" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#35D5F2" stopOpacity="0.38" />
+              <stop offset="65%" stopColor="#DCCBFF" stopOpacity="0.38" />
+              <stop offset="100%" stopColor="#F5DFFF" stopOpacity="0.2" />
+            </linearGradient>
+          </defs>
+          <path d="M0 240V48C48 64 78 106 128 122C184 140 212 192 288 214C312 221 328 230 340 240H0Z" fill="url(#waveBL)" />
+        </svg>
+
+        <svg className="zi-corner-wave zi-corner-wave--br" viewBox="0 0 380 240" fill="none">
+          <defs>
+            <linearGradient id="waveBR" x1="100%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stopColor="#873BFF" stopOpacity="0.36" />
+              <stop offset="55%" stopColor="#258BFF" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="#35D5F2" stopOpacity="0.34" />
+            </linearGradient>
+          </defs>
+          <path d="M380 240H48C86 196 142 194 188 158C236 120 278 128 326 78C352 51 368 24 380 0V240Z" fill="url(#waveBR)" />
+        </svg>
       </div>
 
       <main ref={stageRef} className="zi-stage">
