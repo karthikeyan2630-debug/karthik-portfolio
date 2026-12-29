@@ -152,17 +152,17 @@ export default function SceneHero({ onSkipToWork, onGoSkills }: SceneHeroProps) 
             />
           </svg>
 
-          {/* Back arc of diagonal orbital ring */}
-          <svg className="zi-orbit-svg zi-orbit-back" viewBox="0 0 560 360" fill="none" aria-hidden="true">
+          {/* Back arc of tilted 3D orbital ellipse */}
+          <svg className="zi-orbit-svg zi-orbit-back" viewBox="0 0 540 360" fill="none" aria-hidden="true">
             <defs>
-              <linearGradient id="orbitGradBack" x1="0%" y1="70%" x2="100%" y2="20%">
+              <linearGradient id="orbitGradBack" x1="0%" y1="70%" x2="100%" y2="25%">
                 <stop offset="0%" stopColor="#873BFF" />
                 <stop offset="50%" stopColor="#258BFF" />
                 <stop offset="100%" stopColor="#35D5F2" />
               </linearGradient>
             </defs>
             <path
-              d="M 52 276 C 18 228, 128 148, 300 112 C 425 86, 515 96, 510 132"
+              d="M 46 254 A 232 74 -17 0 1 492 118"
               stroke="url(#orbitGradBack)"
               strokeWidth="4.5"
               strokeLinecap="round"
@@ -196,19 +196,19 @@ export default function SceneHero({ onSkipToWork, onGoSkills }: SceneHeroProps) 
             />
           </div>
 
-          {/* Front arc of diagonal orbital ring */}
-          <svg className="zi-orbit-svg zi-orbit-front" viewBox="0 0 560 360" fill="none" aria-hidden="true">
+          {/* Front arc of tilted 3D orbital ellipse */}
+          <svg className="zi-orbit-svg zi-orbit-front" viewBox="0 0 540 360" fill="none" aria-hidden="true">
             <defs>
-              <linearGradient id="orbitGradFront" x1="0%" y1="75%" x2="100%" y2="25%">
+              <linearGradient id="orbitGradFront" x1="0%" y1="70%" x2="100%" y2="25%">
                 <stop offset="0%" stopColor="#873BFF" />
                 <stop offset="48%" stopColor="#258BFF" />
                 <stop offset="100%" stopColor="#35D5F2" />
               </linearGradient>
             </defs>
             <path
-              d="M 510 132 C 504 176, 360 250, 188 282 C 95 299, 62 290, 52 276"
+              d="M 492 118 A 232 74 -17 0 1 46 254"
               stroke="url(#orbitGradFront)"
-              strokeWidth="5.5"
+              strokeWidth="5.2"
               strokeLinecap="round"
             />
           </svg>
