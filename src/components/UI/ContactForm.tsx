@@ -3,8 +3,6 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
-import { DEVELOPER_PROFILE } from '../../data/projects';
-import PopButton from './PopButton';
 
 const enquirySchema = z.object({
   customerName: z.string().trim().min(2, 'Please enter your name (at least 2 characters).').max(80),
@@ -76,12 +74,8 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="meeting-panel">
-      <div className="room-overlay-eyebrow">Meeting Room · Project Enquiry</div>
-      <h2 className="serif" style={{ fontSize: '1.45rem', marginBottom: '0.25rem' }}>
-        {DEVELOPER_PROFILE.meetingQuote}
-      </h2>
-      <p style={{ fontSize: '12px', color: 'var(--ink-muted)', marginBottom: '1rem' }}>
+    <div className="zi-enquiry-card">
+      <p className="zi-enquiry-sub">
         Share your requirements below and I will respond to your email.
       </p>
 
@@ -142,11 +136,10 @@ export default function ContactForm() {
           <input id="budget" type="text" placeholder="e.g. $500 – $1,500" {...register('budget')} />
         </div>
 
-        <PopButton
+        <button
           type="submit"
-          variant="emerald"
-          size="md"
-          style={{ width: '100%' }}
+          className="zi-btn-accent"
+          style={{ width: '100%', justifyContent: 'center' }}
           disabled={submitState === 'loading'}
         >
           {submitState === 'loading' ? (
@@ -157,10 +150,10 @@ export default function ContactForm() {
           ) : (
             <>
               <Send size={14} />
-              <span>LET&apos;S DISCUSS MY PROJECT</span>
+              <span>Send enquiry</span>
             </>
           )}
-        </PopButton>
+        </button>
       </form>
 
       {submitState === 'success' && (
