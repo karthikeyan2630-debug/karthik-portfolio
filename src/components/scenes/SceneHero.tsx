@@ -1,21 +1,48 @@
 import { useRef, type MouseEvent } from 'react';
+import { Code2, Download, ArrowUpRight } from 'lucide-react';
 import { PROFILE } from '../../data/portfolio';
-import { LaptopFrame } from '../DeviceFrames';
 
 interface SceneHeroProps {
   onSkipToWork: () => void;
+  onGoSkills: () => void;
 }
 
-export default function SceneHero({ onSkipToWork }: SceneHeroProps) {
-  const letters = PROFILE.shortName.split('');
+function ReactAtomIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="2.1" fill="currentColor" />
+      <ellipse cx="12" cy="12" rx="10" ry="4.2" stroke="currentColor" strokeWidth="1.6" />
+      <ellipse
+        cx="12"
+        cy="12"
+        rx="10"
+        ry="4.2"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        transform="rotate(60 12 12)"
+      />
+      <ellipse
+        cx="12"
+        cy="12"
+        rx="10"
+        ry="4.2"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        transform="rotate(120 12 12)"
+      />
+    </svg>
+  );
+}
+
+export default function SceneHero({ onSkipToWork, onGoSkills }: SceneHeroProps) {
   const btnRef = useRef<HTMLButtonElement>(null);
 
   const handleMagneticMove = (e: MouseEvent<HTMLButtonElement>) => {
     const btn = btnRef.current;
     if (!btn) return;
     const rect = btn.getBoundingClientRect();
-    const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
-    const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+    const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
+    const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.2;
     btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
   };
 
@@ -27,26 +54,42 @@ export default function SceneHero({ onSkipToWork }: SceneHeroProps) {
 
   return (
     <div className="zi-scene-inner zi-hero-layout">
-      <div className="zi-hero-backdrop" aria-hidden="true">
-        {letters.map((char, idx) => (
-          <span
-            key={`${char}-${idx}`}
-            className="zi-hero-letter"
-            style={{ animationDelay: `${idx * 70}ms` }}
-          >
-            {char}
-          </span>
-        ))}
-      </div>
+      {/* Subtle dotted matrix accents */}
+      <div className="zi-dot-matrix zi-dot-matrix--top" aria-hidden="true" />
+      <div className="zi-dot-matrix zi-dot-matrix--left" aria-hidden="true" />
+      <div className="zi-dot-matrix zi-dot-matrix--right" aria-hidden="true" />
 
       <div className="zi-hero-grid">
         <div className="zi-hero-copy">
-          <p className="zi-eyebrow zi-badge-pill zi-reveal-item">01 / CREATIVE WEB DEVELOPER</p>
+          <p className="zi-eyebrow zi-badge-pill zi-reveal-item">
+            <span className="zi-badge-dot" aria-hidden="true" />
+            01 / INTRODUCTION
+          </p>
+
           <h1 className="zi-hero-headline zi-reveal-line">
-            I build websites in{' '}
-            <span className="zi-text-highlight">React and TypeScript.</span>
+            <span className="zi-headline-row">
+              I build websites in
+              <svg className="zi-spark-strokes" viewBox="0 0 36 32" fill="none" aria-hidden="true">
+                <path d="M6 20L10 6M16 23L26 12M19 28L32 24" stroke="#FFB547" strokeWidth="3.2" strokeLinecap="round" />
+              </svg>
+            </span>
+            <span className="zi-headline-row">
+              <span className="zi-pill-word zi-pill-word--blue">
+                <ReactAtomIcon size={24} />
+                <span>React</span>
+              </span>
+              <span>and</span>
+            </span>
+            <span className="zi-headline-row">
+              <span className="zi-pill-word zi-pill-word--purple">
+                <span className="zi-ts-mini">TS</span>
+                <span>TypeScript.</span>
+              </span>
+            </span>
           </h1>
+
           <p className="zi-hero-about zi-reveal-item">{PROFILE.aboutLine}</p>
+
           <div className="zi-hero-actions zi-reveal-item">
             <button
               ref={btnRef}
@@ -56,14 +99,78 @@ export default function SceneHero({ onSkipToWork }: SceneHeroProps) {
               onMouseLeave={resetMagnetic}
               onClick={onSkipToWork}
             >
-              Scroll or skip to work →
+              <Code2 size={16} />
+              <span>View My Work</span>
+            </button>
+
+            <a href={PROFILE.resumeUrl} download className="zi-btn-secondary">
+              <Download size={16} />
+              <span>Download Resume</span>
+            </a>
+          </div>
+
+          <div className="zi-hero-skill-row zi-reveal-item">
+            <span className="zi-skill-chip">
+              <ReactAtomIcon size={14} />
+              React
+            </span>
+            <span className="zi-skill-chip">
+              <span className="zi-chip-badge zi-chip-badge--blue">TS</span>
+              TypeScript
+            </span>
+            <span className="zi-skill-chip">
+              <span className="zi-chip-badge zi-chip-badge--amber">JS</span>
+              JavaScript
+            </span>
+            <span className="zi-skill-chip">
+              <span className="zi-chip-badge zi-chip-badge--purple">N</span>
+              Node.js
+            </span>
+            <button type="button" className="zi-skill-chip zi-skill-chip--more" onClick={onGoSkills}>
+              + More
             </button>
           </div>
         </div>
 
+        {/* Right visual: Gradient organic backdrop + brighter saturated cutout + orbital ring + floating tiles */}
         <div className="zi-hero-visual">
-          <div className="zi-float-orb zi-float-orb--1" aria-hidden="true" />
-          <div className="zi-float-ring" aria-hidden="true" />
+          <div className="zi-portrait-blob" aria-hidden="true" />
+
+          {/* Back half of tilted orbital ring */}
+          <svg className="zi-orbit-svg zi-orbit-back" viewBox="0 0 520 340" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="orbitGradBack" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" stopColor="#873BFF" />
+                <stop offset="50%" stopColor="#258BFF" />
+                <stop offset="100%" stopColor="#35D5F2" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M 48 228 C 20 135, 160 56, 330 78 C 445 92, 496 142, 472 195"
+              stroke="url(#orbitGradBack)"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+              opacity="0.7"
+            />
+          </svg>
+
+          {/* Curved purple arrow + small tilted laptop */}
+          <svg className="zi-curly-arrow" viewBox="0 0 60 44" fill="none" aria-hidden="true">
+            <path
+              d="M6 12 C 18 4, 24 22, 16 24 C 10 25, 12 12, 26 14 C 38 16, 46 24, 52 34 M44 33 L53 35 L54 26"
+              stroke="#873BFF"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+
+          <div className="zi-float-mini-laptop" aria-hidden="true">
+            <div className="zi-mini-lid">
+              <span>&lt;/&gt;</span>
+            </div>
+            <div className="zi-mini-base" />
+          </div>
 
           <div className="zi-portrait-wrap zi-portrait-enter">
             <img
@@ -73,18 +180,62 @@ export default function SceneHero({ onSkipToWork }: SceneHeroProps) {
             />
           </div>
 
-          <div className="zi-hero-laptop-anchor" data-zoom-target="hero-laptop">
-            <LaptopFrame
-              size="sm"
-              alt="BILZET preview inside laptop"
-              missingNote="[ADD: BILZET preview]"
-            >
-              <div className="zi-mini-screen-label">
-                <span>01 · BILZET</span>
-                <small>Zoom in →</small>
-              </div>
-            </LaptopFrame>
+          {/* Front half of tilted orbital ring */}
+          <svg className="zi-orbit-svg zi-orbit-front" viewBox="0 0 520 340" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="orbitGradFront" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" stopColor="#873BFF" />
+                <stop offset="50%" stopColor="#258BFF" />
+                <stop offset="100%" stopColor="#35D5F2" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M 472 195 C 446 254, 295 292, 152 272 C 78 261, 56 244, 48 228"
+              stroke="url(#orbitGradFront)"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          {/* Floating 3D-style icon tiles */}
+          <div className="zi-float-tile zi-float-tile--code" aria-hidden="true">
+            <span>&lt;/&gt;</span>
           </div>
+          <div className="zi-float-tile zi-float-tile--ts" aria-hidden="true">
+            <span>TS</span>
+          </div>
+          <div className="zi-float-tile zi-float-tile--react" aria-hidden="true">
+            <ReactAtomIcon size={28} />
+          </div>
+
+          {/* Yellow 4-point sparkles */}
+          <span className="zi-star zi-star--1" aria-hidden="true">✦</span>
+          <span className="zi-star zi-star--2" aria-hidden="true">✦</span>
+
+          {/* Bottom-right BILZET preview card (Zoom In target) */}
+          <button
+            type="button"
+            className="zi-bilzet-float-card"
+            data-zoom-target="hero-laptop"
+            onClick={onSkipToWork}
+          >
+            <div className="zi-bilzet-dots" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </div>
+            <div className="zi-bilzet-card-body">
+              <strong>01 · BILZET</strong>
+              <span className="zi-live-pill">
+                <i aria-hidden="true" />
+                In Progress
+              </span>
+              <ArrowUpRight size={15} className="zi-bilzet-arrow" />
+            </div>
+            <div className="zi-bilzet-bar" aria-hidden="true">
+              <div className="zi-bilzet-bar-fill" />
+            </div>
+          </button>
         </div>
       </div>
     </div>

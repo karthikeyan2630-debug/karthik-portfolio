@@ -257,8 +257,10 @@ export default function App() {
       <TopBar
         progress={progress}
         darkScene={!isStacked && activeScene === 6}
+        activeScene={activeScene}
         onGoTop={() => scrollToScene(0, 'scene-hero')}
         onSkipToWork={() => scrollToScene(1, 'scene-project-1')}
+        onGoExperience={() => scrollToScene(5, 'scene-experience')}
         onGoContact={() => scrollToScene(6, 'scene-contact')}
       />
 
@@ -270,7 +272,10 @@ export default function App() {
 
       <main ref={stageRef} className="zi-stage">
         <section {...sceneProps(0, 'scene-hero', 'zi-scene--light')}>
-          <SceneHero onSkipToWork={() => scrollToScene(1, 'scene-project-1')} />
+          <SceneHero
+            onSkipToWork={() => scrollToScene(1, 'scene-project-1')}
+            onGoSkills={() => scrollToScene(5, 'scene-experience')}
+          />
         </section>
 
         <section {...sceneProps(1, 'scene-project-1', 'zi-scene--light')}>
