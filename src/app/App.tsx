@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PORTFOLIO_PROJECTS } from '../data/portfolio';
 import TopBar from '../components/TopBar';
-import BackgroundWaves from '../components/BackgroundWaves';
+import BackgroundArtwork from '../components/BackgroundArtwork';
 import SceneHero from '../components/scenes/SceneHero';
 import SceneProject from '../components/scenes/SceneProject';
 
@@ -255,6 +255,7 @@ export default function App() {
 
   return (
     <div className={`zi-root ${isStacked ? 'is-stacked' : 'is-pinned'}`}>
+      <BackgroundArtwork />
       <TopBar
         progress={progress}
         darkScene={!isStacked && activeScene === 6}
@@ -264,13 +265,11 @@ export default function App() {
       />
 
       <main ref={stageRef} className="zi-stage">
-        <section {...sceneProps(0, 'scene-hero', 'zi-scene--hero')}>
-          <BackgroundWaves variant="hero" />
+        <section {...sceneProps(0, 'scene-hero', 'zi-scene--light')}>
           <SceneHero onSkipToWork={() => scrollToScene(1, 'scene-project-1')} />
         </section>
 
         <section {...sceneProps(1, 'scene-project-1', 'zi-scene--light')}>
-          <BackgroundWaves variant="section" />
           <SceneProject
             project={PORTFOLIO_PROJECTS[0]}
             indexLabel="02"
@@ -279,7 +278,6 @@ export default function App() {
         </section>
 
         <section {...sceneProps(2, 'scene-project-2', 'zi-scene--light')}>
-          <BackgroundWaves variant="section" />
           <SceneProject
             project={PORTFOLIO_PROJECTS[1]}
             indexLabel="03"
@@ -288,14 +286,12 @@ export default function App() {
         </section>
 
         <section {...sceneProps(3, 'scene-architecture', 'zi-scene--light')}>
-          <BackgroundWaves variant="section" />
           <Suspense fallback={<div className="zi-scene-fallback">Loading architecture...</div>}>
             <SceneArchitecture />
           </Suspense>
         </section>
 
         <section {...sceneProps(4, 'scene-project-3', 'zi-scene--light')}>
-          <BackgroundWaves variant="section" />
           <SceneProject
             project={PORTFOLIO_PROJECTS[2]}
             indexLabel="05"
@@ -304,7 +300,6 @@ export default function App() {
         </section>
 
         <section {...sceneProps(5, 'scene-experience', 'zi-scene--light')}>
-          <BackgroundWaves variant="section" />
           <Suspense fallback={<div className="zi-scene-fallback">Loading experience...</div>}>
             <SceneExperience />
           </Suspense>

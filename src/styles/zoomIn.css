@@ -2,11 +2,11 @@
   --navy: #16284C;
   --slate: #2C2830;
   --amber: #FFB547;
-  --bg: #F6F7FA;
+  --bg: #F6F7FB;
   --text: var(--navy);
-  --muted: #4E5466;
+  --muted: #525866;
   --accent: var(--amber);
-  --border: #E2E5EE;
+  --border: #E2E6EF;
   --surface: #FFFFFF;
   --code-bg: var(--slate);
 
@@ -73,8 +73,8 @@ button {
 
 .zi-topbar.is-dark {
   background: var(--navy);
-  color: #F6F7FA;
-  border-bottom-color: #253B68;
+  color: #F6F7FB;
+  border-bottom-color: #243A66;
 }
 
 .zi-topbar-inner {
@@ -133,7 +133,7 @@ button {
   color: #FFFFFF;
   opacity: 1;
   font-weight: 600;
-  padding: 0.45rem 1rem;
+  padding: 0.42rem 0.95rem;
   border-radius: 999px;
 }
 
@@ -143,7 +143,7 @@ button {
 }
 
 .zi-nav-cta:hover {
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 .zi-progress-track {
@@ -163,10 +163,33 @@ button {
 }
 
 /* =========================================================
+   BACKGROUND ARTWORK (NAVY LEFT GLOW + AMBER RIGHT GLOW + WAVES)
+   ========================================================= */
+.zi-bg-art {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 6% 36%, rgba(22, 40, 76, 0.32) 0%, rgba(22, 40, 76, 0.1) 26%, transparent 52%),
+    radial-gradient(circle at 95% 42%, rgba(255, 181, 71, 0.42) 0%, rgba(255, 181, 71, 0.14) 28%, transparent 54%),
+    radial-gradient(rgba(22, 40, 76, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 30px 30px;
+}
+
+.zi-bg-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* =========================================================
    STAGE & SCENES
    ========================================================= */
 .zi-root.is-pinned .zi-stage {
   position: relative;
+  z-index: 1;
   width: 100%;
   height: 100vh;
   overflow: hidden;
@@ -198,38 +221,16 @@ button {
   border-bottom: 1px solid var(--border);
 }
 
-.zi-bg-waves {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.zi-scene--hero {
-  background-color: #F6F7FA;
-  background-image:
-    radial-gradient(circle at 8% 42%, rgba(22, 40, 76, 0.34) 0%, rgba(22, 40, 76, 0.14) 26%, transparent 56%),
-    radial-gradient(circle at 94% 48%, rgba(255, 181, 71, 0.46) 0%, rgba(255, 181, 71, 0.16) 28%, transparent 58%);
-  color: var(--navy);
-}
-
 .zi-scene--light {
-  background-color: #F6F7FA;
-  background-image:
-    radial-gradient(rgba(22, 40, 76, 0.11) 1px, transparent 1px),
-    radial-gradient(circle at 4% 20%, rgba(22, 40, 76, 0.1) 0%, transparent 40%),
-    radial-gradient(circle at 96% 80%, rgba(255, 181, 71, 0.16) 0%, transparent 42%);
-  background-size: 28px 28px, 100% 100%, 100% 100%;
-  color: var(--navy);
+  background: transparent;
+  color: var(--text);
 }
 
 .zi-scene--dark {
   background-color: var(--navy);
   background-image: radial-gradient(rgba(255, 181, 71, 0.14) 1px, transparent 1px);
   background-size: 28px 28px;
-  color: #F6F7FA;
+  color: #F6F7FB;
 }
 
 .zi-scene-inner {
@@ -238,12 +239,11 @@ button {
   margin: 0 auto;
   padding: var(--s4) var(--s3);
   position: relative;
-  z-index: 1;
 }
 
 .zi-scene--dark .zi-scene-inner {
-  border-left: none;
-  border-right: none;
+  border-left: 1px solid rgba(255, 181, 71, 0.16);
+  border-right: 1px solid rgba(255, 181, 71, 0.16);
 }
 
 .zi-scene-fallback {
@@ -366,7 +366,7 @@ button {
   font-weight: 900;
   letter-spacing: -0.05em;
   line-height: 0.9;
-  color: rgba(22, 40, 76, 0.07);
+  color: rgba(22, 40, 76, 0.06);
   user-select: none;
   pointer-events: none;
   white-space: nowrap;
@@ -403,17 +403,17 @@ button {
   background: var(--navy);
   color: #FFFFFF;
   border: 1px solid var(--navy);
-  padding: 0.9rem 1.5rem;
+  padding: 0.85rem 1.45rem;
   font-size: 14px;
   font-weight: 600;
   border-radius: 999px;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 10px 24px rgba(22, 40, 76, 0.18);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
 .zi-btn-primary:hover {
-  background: var(--amber);
-  border-color: var(--amber);
-  color: var(--navy);
+  background: var(--slate);
+  border-color: var(--slate);
 }
 
 .zi-btn-primary:active {
@@ -622,13 +622,12 @@ button {
   font-size: 13px;
   font-weight: 600;
   border-radius: 999px;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
 .zi-link-pill:hover {
-  background: var(--amber);
-  border-color: var(--amber);
-  color: var(--navy);
+  background: var(--slate);
+  border-color: var(--slate);
 }
 
 .zi-link-pill:active {
@@ -748,18 +747,15 @@ button {
 .zi-layer-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--amber);
   padding: var(--s3);
   border-radius: var(--frame-radius);
-  box-shadow: 0 12px 32px rgba(22, 40, 76, 0.06);
   display: flex;
   flex-direction: column;
   gap: var(--s2);
 }
 
 .zi-layer-card--data {
-  border-color: var(--navy);
-  border-left: 3px solid var(--amber);
+  border-color: var(--text);
   box-shadow: var(--frame-shadow);
 }
 
@@ -927,9 +923,7 @@ button {
   padding: 0.85rem var(--s2);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--amber);
-  border-radius: 8px;
-  box-shadow: 0 8px 20px rgba(22, 40, 76, 0.05);
+  border-radius: 6px;
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
@@ -972,7 +966,7 @@ button {
   letter-spacing: -0.04em;
   line-height: 1.02;
   margin: 0 0 var(--s4);
-  color: #F6F7FA;
+  color: #F6F7FB;
 }
 
 .zi-contact-actions {
@@ -1008,8 +1002,8 @@ button {
   align-items: center;
   gap: 0.4rem;
   background: transparent;
-  color: #F6F7FA;
-  border: 1px solid #3B5282;
+  color: #F6F7FB;
+  border: 1px solid #3B517E;
   padding: 0.85rem 1.15rem;
   font-size: 14px;
   font-weight: 500;
