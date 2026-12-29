@@ -119,15 +119,20 @@ export default function App() {
       ) => {
         const fromEl = els[fromIdx];
         const toEl = els[toIdx];
-        tl.set(fromEl, { transformOrigin: origin, zIndex: 3 }, startAt)
-          .set(toEl, { transformOrigin: origin, scale: toStartScale, zIndex: 2 }, startAt)
-          // Incoming scene is immediately visible inside the target before zoom completes
+        tl.set(fromEl, { transformOrigin: origin, zIndex: 3, filter: 'blur(0px)' }, startAt)
+          .set(
+            toEl,
+            { transformOrigin: origin, scale: toStartScale, zIndex: 2, filter: 'blur(3px)' },
+            startAt
+          )
+          // Incoming scene is immediately visible inside the target and sharpens into focal plane
           .to(toEl, { autoAlpha: 1, duration: 0.25, ease: 'power1.out' }, startAt)
-          .to(toEl, { scale: 1, duration: TRANS }, startAt)
+          .to(toEl, { scale: 1, filter: 'blur(0px)', duration: TRANS }, startAt)
           .to(fromEl, { scale: fromEndScale, duration: TRANS }, startAt)
+          // Outgoing scene blurs softly as it passes near the camera lens (Depth of Field)
           .to(
             fromEl,
-            { autoAlpha: 0, duration: 0.55, ease: 'power1.in' },
+            { autoAlpha: 0, filter: 'blur(6px)', duration: 0.55, ease: 'power1.in' },
             startAt + 0.42
           );
       };

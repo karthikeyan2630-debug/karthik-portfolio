@@ -152,7 +152,7 @@ export default function SceneHero({ onSkipToWork, onGoSkills }: SceneHeroProps) 
             />
           </svg>
 
-          {/* Back arc of tilted 3D orbital ellipse */}
+          {/* Back arc of tilted 3D orbital ellipse with emissive glow */}
           <svg className="zi-orbit-svg zi-orbit-back" viewBox="0 0 540 360" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="orbitGradBack" x1="0%" y1="70%" x2="100%" y2="25%">
@@ -160,13 +160,21 @@ export default function SceneHero({ onSkipToWork, onGoSkills }: SceneHeroProps) 
                 <stop offset="50%" stopColor="#258BFF" />
                 <stop offset="100%" stopColor="#35D5F2" />
               </linearGradient>
+              <filter id="orbitEmissive" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
             </defs>
             <path
               d="M 46 254 A 232 74 -17 0 1 492 118"
               stroke="url(#orbitGradBack)"
               strokeWidth="4.5"
               strokeLinecap="round"
-              opacity="0.72"
+              filter="url(#orbitEmissive)"
+              opacity="0.78"
             />
           </svg>
 
@@ -210,6 +218,7 @@ export default function SceneHero({ onSkipToWork, onGoSkills }: SceneHeroProps) 
               stroke="url(#orbitGradFront)"
               strokeWidth="5.2"
               strokeLinecap="round"
+              filter="url(#orbitEmissive)"
             />
           </svg>
 
