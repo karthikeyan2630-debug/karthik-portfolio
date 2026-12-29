@@ -34,6 +34,46 @@ function ReactAtomIcon({ size = 20 }: { size?: number }) {
   );
 }
 
+function PythonIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M11.9 2C8.7 2 9 3.4 9 3.4V5.6H12.2V6.3H6.7C6.7 6.3 4 6 4 9.5C4 13 6.3 12.8 6.3 12.8H7.8V10.9C7.8 10.9 7.7 8.6 10.1 8.6H14C14 8.6 16.2 8.7 16.2 6.5V3.9C16.2 3.9 16.6 2 11.9 2ZM9.9 3.3C10.3 3.3 10.7 3.6 10.7 4.1C10.7 4.5 10.3 4.8 9.9 4.8C9.4 4.8 9.1 4.5 9.1 4.1C9.1 3.6 9.4 3.3 9.9 3.3Z"
+        fill="#3776AB"
+      />
+      <path
+        d="M12.1 22C15.3 22 15 20.6 15 20.6V18.4H11.8V17.7H17.3C17.3 17.7 20 18 20 14.5C20 11 17.7 11.2 17.7 11.2H16.2V13.1C16.2 13.1 16.3 15.4 13.9 15.4H10C10 15.4 7.8 15.3 7.8 17.5V20.1C7.8 20.1 7.4 22 12.1 22ZM14.1 20.7C13.7 20.7 13.3 20.4 13.3 19.9C13.3 19.5 13.7 19.2 14.1 19.2C14.6 19.2 14.9 19.5 14.9 19.9C14.9 20.4 14.6 20.7 14.1 20.7Z"
+        fill="#FFD43B"
+      />
+    </svg>
+  );
+}
+
+function DotGridSvg({
+  cols,
+  rows,
+  color,
+  className,
+}: {
+  cols: number;
+  rows: number;
+  color: string;
+  className: string;
+}) {
+  const step = 12;
+  const w = (cols - 1) * step + 6;
+  const h = (rows - 1) * step + 6;
+  return (
+    <svg className={className} width={w} height={h} viewBox={`0 0 ${w} ${h}`} fill="none" aria-hidden="true">
+      {Array.from({ length: rows }, (_, r) =>
+        Array.from({ length: cols }, (_, c) => (
+          <circle key={`${r}-${c}`} cx={3 + c * step} cy={3 + r * step} r="1.7" fill={color} />
+        ))
+      )}
+    </svg>
+  );
+}
+
 export default function SceneHero({ onSkipToWork, onGoSkills }: SceneHeroProps) {
   const btnRef = useRef<HTMLButtonElement>(null);
 
@@ -54,10 +94,10 @@ export default function SceneHero({ onSkipToWork, onGoSkills }: SceneHeroProps) 
 
   return (
     <div className="zi-scene-inner zi-hero-layout">
-      {/* Crisp dotted matrix accents */}
-      <div className="zi-dot-matrix zi-dot-matrix--top" aria-hidden="true" />
-      <div className="zi-dot-matrix zi-dot-matrix--left" aria-hidden="true" />
-      <div className="zi-dot-matrix zi-dot-matrix--right" aria-hidden="true" />
+      {/* Crisp SVG dot-matrix accents matching IMAGE 2 */}
+      <DotGridSvg cols={6} rows={3} color="#282654" className="zi-dot-matrix zi-dot-matrix--top" />
+      <DotGridSvg cols={3} rows={6} color="#9C7BFF" className="zi-dot-matrix zi-dot-matrix--left" />
+      <DotGridSvg cols={3} rows={6} color="#5BB4FF" className="zi-dot-matrix zi-dot-matrix--right" />
 
       <div className="zi-hero-grid">
         <div className="zi-hero-copy">
@@ -80,7 +120,7 @@ export default function SceneHero({ onSkipToWork, onGoSkills }: SceneHeroProps) 
             </span>
             <span className="zi-headline-row">
               <span className="zi-pill-word zi-pill-word--blue">
-                <ReactAtomIcon size={28} />
+                <ReactAtomIcon size={36} />
                 <span>React</span>
               </span>
               <span>and</span>
@@ -128,8 +168,8 @@ export default function SceneHero({ onSkipToWork, onGoSkills }: SceneHeroProps) 
               JavaScript
             </span>
             <span className="zi-skill-chip">
-              <span className="zi-chip-badge zi-chip-badge--purple">N</span>
-              Node.js
+              <PythonIcon />
+              Python
             </span>
             <button type="button" className="zi-skill-chip zi-skill-chip--more" onClick={onGoSkills}>
               + More
@@ -140,7 +180,21 @@ export default function SceneHero({ onSkipToWork, onGoSkills }: SceneHeroProps) 
         {/* Right visual matching exact reference composition */}
         <div className="zi-hero-visual">
           <div className="zi-dotted-halo" aria-hidden="true" />
-          <div className="zi-portrait-blob" aria-hidden="true" />
+
+          {/* Diagonal Cyan -> Blue -> Purple organic backdrop matching IMAGE 2 */}
+          <svg className="zi-portrait-blob-svg" viewBox="0 0 460 440" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="heroBlobGrad" x1="10%" y1="90%" x2="90%" y2="10%">
+                <stop offset="0%" stopColor="#35D5F2" stopOpacity="0.58" />
+                <stop offset="48%" stopColor="#258BFF" stopOpacity="0.72" />
+                <stop offset="100%" stopColor="#873BFF" stopOpacity="0.65" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M68 358C24 316 32 216 96 146C166 70 294 28 368 68C434 104 426 238 362 324C302 404 128 416 68 358Z"
+              fill="url(#heroBlobGrad)"
+            />
+          </svg>
 
           {/* Second yellow spark strokes top-left of portrait */}
           <svg className="zi-spark-head" viewBox="0 0 42 36" fill="none" aria-hidden="true">

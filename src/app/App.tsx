@@ -50,7 +50,7 @@ export default function App() {
   const [activeScene, setActiveScene] = useState(0);
   const [isScrolling, setIsScrolling] = useState(false);
   const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+    typeof window !== 'undefined' ? window.innerWidth < 960 : false
   );
   const [reducedMotion, setReducedMotion] = useState(() =>
     typeof window !== 'undefined'
@@ -61,7 +61,7 @@ export default function App() {
   useEffect(() => {
     let resizeTimer: ReturnType<typeof setTimeout> | undefined;
     const onResize = () => {
-      setIsMobile(window.innerWidth < 768);
+      setIsMobile(window.innerWidth < 960);
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => ScrollTrigger.refresh(), 120);
     };
@@ -271,37 +271,38 @@ export default function App() {
       />
 
       <div className="zi-bg-decor" aria-hidden="true">
-        <svg className="zi-corner-wave zi-corner-wave--tl" viewBox="0 0 320 220" fill="none">
+        <svg className="zi-corner-wave zi-corner-wave--tl" viewBox="0 0 260 190" fill="none">
           <defs>
             <linearGradient id="waveTL" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#873BFF" stopOpacity="0.32" />
-              <stop offset="60%" stopColor="#258BFF" stopOpacity="0.22" />
-              <stop offset="100%" stopColor="#35D5F2" stopOpacity="0.16" />
+              <stop offset="0%" stopColor="#9C7BFF" stopOpacity="0.45" />
+              <stop offset="55%" stopColor="#258BFF" stopOpacity="0.32" />
+              <stop offset="100%" stopColor="#35D5F2" stopOpacity="0.22" />
             </linearGradient>
           </defs>
-          <path d="M0 0H265C245 48 188 42 152 78C112 118 82 104 42 148C20 172 8 195 0 215V0Z" fill="url(#waveTL)" />
+          <path d="M0 0H210C188 38 148 34 114 66C78 100 58 106 32 140C14 162 4 176 0 185V0Z" fill="url(#waveTL)" />
+          <path d="M0 0H145C120 34 92 48 64 78C38 105 18 112 0 130V0Z" fill="#9D6BFF" opacity="0.22" />
         </svg>
 
-        <svg className="zi-corner-wave zi-corner-wave--bl" viewBox="0 0 340 240" fill="none">
+        <svg className="zi-corner-wave zi-corner-wave--bl" viewBox="0 0 310 190" fill="none">
           <defs>
             <linearGradient id="waveBL" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#35D5F2" stopOpacity="0.38" />
-              <stop offset="65%" stopColor="#DCCBFF" stopOpacity="0.38" />
-              <stop offset="100%" stopColor="#F5DFFF" stopOpacity="0.2" />
+              <stop offset="0%" stopColor="#35D5F2" stopOpacity="0.42" />
+              <stop offset="65%" stopColor="#C8B6FF" stopOpacity="0.42" />
+              <stop offset="100%" stopColor="#F5DFFF" stopOpacity="0.25" />
             </linearGradient>
           </defs>
-          <path d="M0 240V48C48 64 78 106 128 122C184 140 212 192 288 214C312 221 328 230 340 240H0Z" fill="url(#waveBL)" />
+          <path d="M0 190V28C40 42 54 88 96 108C148 132 196 138 258 168C280 179 296 186 310 190H0Z" fill="url(#waveBL)" />
         </svg>
 
-        <svg className="zi-corner-wave zi-corner-wave--br" viewBox="0 0 380 240" fill="none">
+        <svg className="zi-corner-wave zi-corner-wave--br" viewBox="0 0 360 210" fill="none">
           <defs>
             <linearGradient id="waveBR" x1="100%" y1="100%" x2="0%" y2="0%">
-              <stop offset="0%" stopColor="#873BFF" stopOpacity="0.36" />
-              <stop offset="55%" stopColor="#258BFF" stopOpacity="0.28" />
-              <stop offset="100%" stopColor="#35D5F2" stopOpacity="0.34" />
+              <stop offset="0%" stopColor="#873BFF" stopOpacity="0.42" />
+              <stop offset="50%" stopColor="#258BFF" stopOpacity="0.34" />
+              <stop offset="100%" stopColor="#35D5F2" stopOpacity="0.46" />
             </linearGradient>
           </defs>
-          <path d="M380 240H48C86 196 142 194 188 158C236 120 278 128 326 78C352 51 368 24 380 0V240Z" fill="url(#waveBR)" />
+          <path d="M360 210H36C72 170 116 172 158 138C206 98 258 112 308 62C334 36 350 18 360 0V210Z" fill="url(#waveBR)" />
         </svg>
       </div>
 
