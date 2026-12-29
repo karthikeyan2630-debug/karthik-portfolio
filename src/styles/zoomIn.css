@@ -2,13 +2,13 @@
   --navy: #16284C;
   --slate: #2C2830;
   --amber: #FFB547;
-  --bg: var(--navy);
-  --text: #F5F2EC;
-  --muted: #B8BECB;
+  --bg: #F6F7FA;
+  --text: var(--navy);
+  --muted: #4E5466;
   --accent: var(--amber);
-  --border: #363C52;
-  --surface: var(--slate);
-  --code-bg: #1E1B22;
+  --border: #E2E5EE;
+  --surface: #FFFFFF;
+  --code-bg: var(--slate);
 
   /* Unified spacing scale */
   --s1: 0.5rem;
@@ -65,16 +65,16 @@ button {
   left: 0;
   right: 0;
   z-index: 100;
-  background: var(--bg);
-  color: var(--text);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--navy);
   border-bottom: 1px solid var(--border);
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .zi-topbar.is-dark {
-  background: var(--slate);
-  color: var(--text);
-  border-bottom-color: #3D3843;
+  background: var(--navy);
+  color: #F6F7FA;
+  border-bottom-color: #253B68;
 }
 
 .zi-topbar-inner {
@@ -129,16 +129,21 @@ button {
 }
 
 .zi-nav-cta {
-  background: var(--amber);
-  color: var(--navy);
+  background: var(--navy);
+  color: #FFFFFF;
   opacity: 1;
   font-weight: 600;
-  padding: 0.38rem 0.8rem;
-  border-radius: 6px;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+}
+
+.zi-topbar.is-dark .zi-nav-cta {
+  background: var(--amber);
+  color: var(--navy);
 }
 
 .zi-nav-cta:hover {
-  opacity: 0.92;
+  opacity: 0.9;
 }
 
 .zi-progress-track {
@@ -193,20 +198,38 @@ button {
   border-bottom: 1px solid var(--border);
 }
 
-.zi-scene--light {
-  background-color: var(--navy);
+.zi-bg-waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.zi-scene--hero {
+  background-color: #F6F7FA;
   background-image:
-    linear-gradient(to right, rgba(255, 181, 71, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 181, 71, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-  color: var(--text);
+    radial-gradient(circle at 8% 42%, rgba(22, 40, 76, 0.34) 0%, rgba(22, 40, 76, 0.14) 26%, transparent 56%),
+    radial-gradient(circle at 94% 48%, rgba(255, 181, 71, 0.46) 0%, rgba(255, 181, 71, 0.16) 28%, transparent 58%);
+  color: var(--navy);
+}
+
+.zi-scene--light {
+  background-color: #F6F7FA;
+  background-image:
+    radial-gradient(rgba(22, 40, 76, 0.11) 1px, transparent 1px),
+    radial-gradient(circle at 4% 20%, rgba(22, 40, 76, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 96% 80%, rgba(255, 181, 71, 0.16) 0%, transparent 42%);
+  background-size: 28px 28px, 100% 100%, 100% 100%;
+  color: var(--navy);
 }
 
 .zi-scene--dark {
-  background-color: var(--slate);
+  background-color: var(--navy);
   background-image: radial-gradient(rgba(255, 181, 71, 0.14) 1px, transparent 1px);
   background-size: 28px 28px;
-  color: var(--text);
+  color: #F6F7FA;
 }
 
 .zi-scene-inner {
@@ -215,13 +238,12 @@ button {
   margin: 0 auto;
   padding: var(--s4) var(--s3);
   position: relative;
-  border-left: 1px solid rgba(255, 181, 71, 0.14);
-  border-right: 1px solid rgba(255, 181, 71, 0.14);
+  z-index: 1;
 }
 
 .zi-scene--dark .zi-scene-inner {
-  border-left-color: rgba(255, 181, 71, 0.18);
-  border-right-color: rgba(255, 181, 71, 0.18);
+  border-left: none;
+  border-right: none;
 }
 
 .zi-scene-fallback {
@@ -344,7 +366,7 @@ button {
   font-weight: 900;
   letter-spacing: -0.05em;
   line-height: 0.9;
-  color: #1F3663;
+  color: rgba(22, 40, 76, 0.07);
   user-select: none;
   pointer-events: none;
   white-space: nowrap;
@@ -378,18 +400,20 @@ button {
 }
 
 .zi-btn-primary {
-  background: var(--amber);
-  color: var(--navy);
-  border: 1px solid var(--amber);
-  padding: 0.85rem 1.35rem;
+  background: var(--navy);
+  color: #FFFFFF;
+  border: 1px solid var(--navy);
+  padding: 0.9rem 1.5rem;
   font-size: 14px;
-  font-weight: 700;
-  border-radius: 6px;
-  transition: opacity 0.2s ease, transform 0.15s ease;
+  font-weight: 600;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
 .zi-btn-primary:hover {
-  opacity: 0.92;
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--navy);
 }
 
 .zi-btn-primary:active {
@@ -529,7 +553,7 @@ button {
   place-items: center;
   padding: var(--s2);
   text-align: center;
-  background: #221F26;
+  background: #F1F3F8;
 }
 
 .zi-add-tag {
@@ -591,18 +615,20 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.55rem 0.9rem;
-  border: 1px solid var(--amber);
-  background: var(--amber);
-  color: var(--navy);
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--navy);
+  background: var(--navy);
+  color: #FFFFFF;
   font-size: 13px;
-  font-weight: 700;
-  border-radius: 6px;
-  transition: opacity 0.2s ease, transform 0.15s ease;
+  font-weight: 600;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
 .zi-link-pill:hover {
-  opacity: 0.92;
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--navy);
 }
 
 .zi-link-pill:active {
@@ -722,15 +748,18 @@ button {
 .zi-layer-card {
   background: var(--surface);
   border: 1px solid var(--border);
+  border-left: 3px solid var(--amber);
   padding: var(--s3);
   border-radius: var(--frame-radius);
+  box-shadow: 0 12px 32px rgba(22, 40, 76, 0.06);
   display: flex;
   flex-direction: column;
   gap: var(--s2);
 }
 
 .zi-layer-card--data {
-  border-color: var(--text);
+  border-color: var(--navy);
+  border-left: 3px solid var(--amber);
   box-shadow: var(--frame-shadow);
 }
 
@@ -898,7 +927,9 @@ button {
   padding: 0.85rem var(--s2);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-left: 3px solid var(--amber);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(22, 40, 76, 0.05);
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
@@ -941,7 +972,7 @@ button {
   letter-spacing: -0.04em;
   line-height: 1.02;
   margin: 0 0 var(--s4);
-  color: var(--text);
+  color: #F6F7FA;
 }
 
 .zi-contact-actions {
@@ -977,12 +1008,12 @@ button {
   align-items: center;
   gap: 0.4rem;
   background: transparent;
-  color: var(--text);
-  border: 1px solid #4A4552;
+  color: #F6F7FA;
+  border: 1px solid #3B5282;
   padding: 0.85rem 1.15rem;
   font-size: 14px;
   font-weight: 500;
-  border-radius: 6px;
+  border-radius: 999px;
   transition: border-color 0.18s ease, transform 0.15s ease;
 }
 
@@ -1048,7 +1079,7 @@ button {
   font-weight: 900;
   letter-spacing: -0.05em;
   line-height: 0.85;
-  color: #393440;
+  color: #213763;
   user-select: none;
   white-space: nowrap;
 }
