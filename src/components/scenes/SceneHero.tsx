@@ -67,13 +67,13 @@ export default function SceneHero({ onSkipToWork, onGoSkills }: SceneHeroProps) 
           </p>
 
           <h1 className="zi-hero-headline zi-reveal-line">
-            <span className="zi-headline-row">
-              I build websites in
+            <span className="zi-headline-row zi-headline-row--nowrap">
+              <span>I build websites in</span>
               <svg className="zi-spark-strokes" viewBox="0 0 36 32" fill="none" aria-hidden="true">
                 <path
-                  d="M6 20L10 6M16 23L26 12M19 28L32 24"
+                  d="M6 22L10 6M15 24L25 12M19 29L33 25"
                   stroke="#FFB547"
-                  strokeWidth="3.4"
+                  strokeWidth="3.6"
                   strokeLinecap="round"
                 />
               </svg>
@@ -189,12 +189,26 @@ export default function SceneHero({ onSkipToWork, onGoSkills }: SceneHeroProps) 
             />
           </svg>
 
-          <div className="zi-float-mini-laptop" aria-hidden="true">
-            <div className="zi-mini-lid">
-              <span>&lt;/&gt;</span>
-            </div>
-            <div className="zi-mini-deck" />
-          </div>
+          {/* Isometric 3D tilted mini laptop */}
+          <svg className="zi-float-mini-laptop" viewBox="0 0 110 86" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="miniScreenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#261F58" />
+                <stop offset="100%" stopColor="#161236" />
+              </linearGradient>
+              <linearGradient id="miniDeckGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#F0EBFF" />
+                <stop offset="100%" stopColor="#C3B6FF" />
+              </linearGradient>
+            </defs>
+            <g transform="rotate(-11 55 43)">
+              <rect x="18" y="8" width="68" height="46" rx="6" fill="url(#miniScreenGrad)" stroke="#FFFFFF" strokeWidth="2.5" />
+              <text x="52" y="36" textAnchor="middle" fill="#8CD7FF" fontSize="16" fontWeight="800" fontFamily="DM Mono, monospace">&lt;/&gt;</text>
+              <polygon points="18,54 86,54 98,70 10,70" fill="url(#miniDeckGrad)" stroke="#FFFFFF" strokeWidth="2" strokeLinejoin="round" />
+              <line x1="24" y1="60" x2="82" y2="60" stroke="#9B8CE8" strokeWidth="1.5" strokeLinecap="round" opacity="0.65" />
+              <line x1="20" y1="65" x2="86" y2="65" stroke="#9B8CE8" strokeWidth="1.5" strokeLinecap="round" opacity="0.55" />
+            </g>
+          </svg>
 
           <div className="zi-portrait-wrap zi-portrait-enter">
             <img
