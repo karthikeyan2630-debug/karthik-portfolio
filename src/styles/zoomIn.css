@@ -1,14 +1,19 @@
 :root {
-  --navy: #16284C;
-  --slate: #2C2830;
-  --amber: #FFB547;
-  --bg: #F6F7FB;
-  --text: var(--navy);
-  --muted: #525866;
-  --accent: var(--amber);
-  --border: #E2E6EF;
-  --surface: #FFFFFF;
-  --code-bg: var(--slate);
+  /* Funky Creative Developer Palette */
+  --blue: #258BFF;
+  --purple: #873BFF;
+  --cyan: #35D5F2;
+  --lavender: #DCCBFF;
+  --pink: #F5DFFF;
+  --offwhite: #F8F8FF;
+
+  --bg: var(--offwhite);
+  --text: #16152B;
+  --muted: #5A5778;
+  --accent: var(--purple);
+  --border: rgba(135, 59, 255, 0.16);
+  --surface: rgba(255, 255, 255, 0.72);
+  --code-bg: #1B1734;
 
   /* Unified spacing scale */
   --s1: 0.5rem;
@@ -18,10 +23,10 @@
   --s5: 3rem;
   --s6: 4.5rem;
 
-  /* Unified device frame tokens */
-  --frame-radius: 12px;
-  --frame-border: 1px solid #2A2A2E;
-  --frame-shadow: 0 20px 48px rgba(11, 11, 12, 0.12);
+  /* Unified device & card tokens */
+  --frame-radius: 20px;
+  --frame-border: 1px solid rgba(135, 59, 255, 0.22);
+  --frame-shadow: 0 22px 50px rgba(37, 139, 255, 0.14), 0 8px 20px rgba(135, 59, 255, 0.08);
 }
 
 *,
@@ -34,7 +39,7 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: var(--bg);
+  background: var(--offwhite);
   color: var(--text);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -52,12 +57,54 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
 
 /* =========================================================
-   TOP BAR (ALWAYS VISIBLE)
+   ORGANIC PASTEL BLOBS & BACKGROUND DECOR
+   ========================================================= */
+.zi-bg-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.zi-blob {
+  position: absolute;
+  border-radius: 42% 58% 63% 37% / 44% 39% 61% 56%;
+  filter: blur(55px);
+  opacity: 0.55;
+}
+
+.zi-blob--1 {
+  width: 440px;
+  height: 440px;
+  top: -110px;
+  left: -90px;
+  background: radial-gradient(circle, var(--lavender) 0%, var(--pink) 65%, transparent 100%);
+}
+
+.zi-blob--2 {
+  width: 480px;
+  height: 480px;
+  top: 18%;
+  right: -130px;
+  background: radial-gradient(circle, rgba(53, 213, 242, 0.45) 0%, rgba(37, 139, 255, 0.25) 60%, transparent 100%);
+}
+
+.zi-blob--3 {
+  width: 420px;
+  height: 420px;
+  bottom: -140px;
+  left: 30%;
+  background: radial-gradient(circle, rgba(245, 223, 255, 0.75) 0%, rgba(220, 203, 255, 0.45) 60%, transparent 100%);
+}
+
+/* =========================================================
+   GLASS TOP BAR (ALWAYS VISIBLE)
    ========================================================= */
 .zi-topbar {
   position: fixed;
@@ -65,22 +112,24 @@ button {
   left: 0;
   right: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.94);
-  color: var(--navy);
+  background: rgba(248, 248, 255, 0.74);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--text);
   border-bottom: 1px solid var(--border);
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .zi-topbar.is-dark {
-  background: var(--navy);
-  color: #F6F7FB;
-  border-bottom-color: #243A66;
+  background: rgba(27, 23, 52, 0.78);
+  color: var(--offwhite);
+  border-bottom-color: rgba(220, 203, 255, 0.18);
 }
 
 .zi-topbar-inner {
   max-width: 1200px;
   margin: 0 auto;
-  height: 56px;
+  height: 60px;
   padding: 0 var(--s3);
   display: flex;
   align-items: center;
@@ -92,9 +141,9 @@ button {
   background: none;
   border: none;
   color: inherit;
-  font-weight: 800;
-  font-size: 15px;
-  letter-spacing: -0.02em;
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: -0.03em;
   padding: 0.4rem 0;
   transition: opacity 0.18s ease, transform 0.18s ease;
 }
@@ -114,14 +163,16 @@ button {
   border: none;
   color: inherit;
   font-size: 13px;
-  font-weight: 500;
-  padding: 0.4rem 0.25rem;
-  opacity: 0.78;
-  transition: opacity 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  font-weight: 600;
+  padding: 0.42rem 0.6rem;
+  border-radius: 999px;
+  opacity: 0.84;
+  transition: opacity 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
 }
 
 .zi-nav-link:hover {
   opacity: 1;
+  background: rgba(135, 59, 255, 0.08);
 }
 
 .zi-nav-link:active {
@@ -129,21 +180,17 @@ button {
 }
 
 .zi-nav-cta {
-  background: var(--navy);
+  background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
   color: #FFFFFF;
   opacity: 1;
-  font-weight: 600;
-  padding: 0.42rem 0.95rem;
-  border-radius: 999px;
-}
-
-.zi-topbar.is-dark .zi-nav-cta {
-  background: var(--amber);
-  color: var(--navy);
+  font-weight: 700;
+  padding: 0.45rem 1.05rem;
+  box-shadow: 0 8px 20px rgba(135, 59, 255, 0.25);
 }
 
 .zi-nav-cta:hover {
-  opacity: 0.92;
+  background: linear-gradient(135deg, var(--purple) 0%, var(--blue) 100%);
+  transform: translateY(-1px);
 }
 
 .zi-progress-track {
@@ -151,37 +198,15 @@ button {
   left: 0;
   right: 0;
   bottom: -1px;
-  height: 2px;
-  background: transparent;
+  height: 3px;
+  background: rgba(135, 59, 255, 0.1);
 }
 
 .zi-progress-fill {
   height: 100%;
   width: 100%;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--cyan) 0%, var(--blue) 50%, var(--purple) 100%);
   transform-origin: left center;
-}
-
-/* =========================================================
-   BACKGROUND ARTWORK (NAVY LEFT GLOW + AMBER RIGHT GLOW + WAVES)
-   ========================================================= */
-.zi-bg-art {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(circle at 6% 36%, rgba(22, 40, 76, 0.32) 0%, rgba(22, 40, 76, 0.1) 26%, transparent 52%),
-    radial-gradient(circle at 95% 42%, rgba(255, 181, 71, 0.42) 0%, rgba(255, 181, 71, 0.14) 28%, transparent 54%),
-    radial-gradient(rgba(22, 40, 76, 0.08) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 30px 30px;
-}
-
-.zi-bg-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
 }
 
 /* =========================================================
@@ -189,7 +214,6 @@ button {
    ========================================================= */
 .zi-root.is-pinned .zi-stage {
   position: relative;
-  z-index: 1;
   width: 100%;
   height: 100vh;
   overflow: hidden;
@@ -198,7 +222,7 @@ button {
 .zi-root.is-pinned .zi-scene {
   position: absolute;
   inset: 0;
-  padding-top: 56px;
+  padding-top: 60px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -213,7 +237,7 @@ button {
 }
 
 .zi-root.is-stacked .zi-stage {
-  padding-top: 56px;
+  padding-top: 60px;
 }
 
 .zi-root.is-stacked .zi-scene {
@@ -222,15 +246,21 @@ button {
 }
 
 .zi-scene--light {
-  background: transparent;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(245, 223, 255, 0.65) 0%, transparent 45%),
+    radial-gradient(circle at 85% 25%, rgba(53, 213, 242, 0.18) 0%, transparent 40%),
+    radial-gradient(rgba(135, 59, 255, 0.12) 1px, transparent 1px),
+    var(--offwhite);
+  background-size: 100% 100%, 100% 100%, 26px 26px, 100% 100%;
   color: var(--text);
 }
 
 .zi-scene--dark {
-  background-color: var(--navy);
-  background-image: radial-gradient(rgba(255, 181, 71, 0.14) 1px, transparent 1px);
-  background-size: 28px 28px;
-  color: #F6F7FB;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(53, 213, 242, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 15% 80%, rgba(135, 59, 255, 0.35) 0%, transparent 50%),
+    linear-gradient(145deg, #16122E 0%, #24194A 55%, #172B5E 100%);
+  color: var(--offwhite);
 }
 
 .zi-scene-inner {
@@ -239,11 +269,6 @@ button {
   margin: 0 auto;
   padding: var(--s4) var(--s3);
   position: relative;
-}
-
-.zi-scene--dark .zi-scene-inner {
-  border-left: 1px solid rgba(255, 181, 71, 0.16);
-  border-right: 1px solid rgba(255, 181, 71, 0.16);
 }
 
 .zi-scene-fallback {
@@ -258,12 +283,23 @@ button {
   font-size: clamp(11px, 0.8vw, 12px);
   font-weight: 500;
   letter-spacing: 0.08em;
-  color: var(--muted);
+  color: var(--purple);
   margin: 0 0 var(--s1);
 }
 
+.zi-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(220, 203, 255, 0.65) 0%, rgba(245, 223, 255, 0.75) 100%);
+  border: 1px solid rgba(135, 59, 255, 0.22);
+  color: var(--purple);
+  font-weight: 600;
+}
+
 .zi-eyebrow--dark {
-  color: #9a9aa2;
+  color: var(--cyan);
 }
 
 .zi-label {
@@ -277,7 +313,7 @@ button {
 }
 
 /* =========================================================
-   MICRO-ANIMATIONS (HERO, HEADINGS, STAGGER, CONTACT)
+   MICRO-ANIMATIONS & FLOATING ELEMENTS
    ========================================================= */
 @keyframes ziLetterRise {
   from {
@@ -301,6 +337,15 @@ button {
   }
 }
 
+@keyframes ziFloatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
 .zi-hero-letter {
   display: inline-block;
   opacity: 0;
@@ -310,6 +355,37 @@ button {
 .zi-portrait-enter {
   opacity: 0;
   animation: ziPortraitIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
+}
+
+.zi-float-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: ziFloatGentle 5.5s ease-in-out infinite;
+}
+
+.zi-float-orb--1 {
+  width: 96px;
+  height: 96px;
+  top: 24px;
+  left: -18px;
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--blue) 100%);
+  opacity: 0.28;
+  box-shadow: 0 18px 36px rgba(37, 139, 255, 0.28);
+}
+
+.zi-float-ring {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  top: -12px;
+  right: 28px;
+  border-radius: 50%;
+  border: 2px dashed rgba(135, 59, 255, 0.35);
+  pointer-events: none;
+  z-index: 0;
+  animation: ziFloatGentle 6.5s ease-in-out 0.8s infinite;
 }
 
 .zi-reveal-line,
@@ -366,7 +442,7 @@ button {
   font-weight: 900;
   letter-spacing: -0.05em;
   line-height: 0.9;
-  color: rgba(22, 40, 76, 0.06);
+  color: rgba(135, 59, 255, 0.08);
   user-select: none;
   pointer-events: none;
   white-space: nowrap;
@@ -385,10 +461,17 @@ button {
 
 .zi-hero-headline {
   font-size: clamp(2.35rem, 4.6vw, 4.35rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
   margin: 0 0 var(--s3);
+}
+
+.zi-text-highlight {
+  background: linear-gradient(120deg, var(--blue) 0%, var(--purple) 65%, var(--cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .zi-hero-about {
@@ -400,20 +483,20 @@ button {
 }
 
 .zi-btn-primary {
-  background: var(--navy);
+  background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
   color: #FFFFFF;
-  border: 1px solid var(--navy);
-  padding: 0.85rem 1.45rem;
+  border: none;
+  padding: 0.95rem 1.75rem;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   border-radius: 999px;
-  box-shadow: 0 10px 24px rgba(22, 40, 76, 0.18);
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 14px 30px rgba(37, 139, 255, 0.28);
+  transition: box-shadow 0.2s ease, transform 0.18s ease, filter 0.2s ease;
 }
 
 .zi-btn-primary:hover {
-  background: var(--slate);
-  border-color: var(--slate);
+  filter: brightness(1.06);
+  box-shadow: 0 18px 36px rgba(135, 59, 255, 0.34);
 }
 
 .zi-btn-primary:active {
@@ -429,6 +512,8 @@ button {
 }
 
 .zi-portrait-wrap {
+  position: relative;
+  z-index: 1;
   width: min(470px, 95%);
   aspect-ratio: 4 / 5;
   background: transparent;
@@ -442,18 +527,19 @@ button {
   object-fit: contain;
   object-position: bottom center;
   display: block;
-  filter: drop-shadow(0 22px 32px rgba(11, 11, 12, 0.24));
+  filter: drop-shadow(0 24px 34px rgba(135, 59, 255, 0.24));
 }
 
 .zi-hero-laptop-anchor {
   position: absolute;
+  z-index: 2;
   right: -10px;
   bottom: -10px;
-  width: 200px;
+  width: 205px;
 }
 
 /* =========================================================
-   UNIFIED DEVICE FRAMES (LAPTOP, PHONE, CODE WINDOW)
+   UNIFIED GLASS & GRADIENT-BORDER DEVICE FRAMES
    ========================================================= */
 .zi-laptop {
   width: 100%;
@@ -462,10 +548,10 @@ button {
 }
 
 .zi-laptop-lid {
-  background: var(--slate);
-  border-radius: var(--frame-radius) var(--frame-radius) 4px 4px;
+  background: linear-gradient(145deg, #1E1A3B 0%, #141129 100%);
+  border-radius: var(--frame-radius) var(--frame-radius) 6px 6px;
   padding: 10px 10px 8px;
-  border: 1px solid #3D3843;
+  border: 1px solid rgba(53, 213, 242, 0.32);
 }
 
 .zi-laptop--sm .zi-laptop-lid {
@@ -476,7 +562,7 @@ button {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #333338;
+  background: var(--cyan);
   margin: 0 auto 6px;
 }
 
@@ -489,14 +575,14 @@ button {
 .zi-laptop-screen {
   position: relative;
   aspect-ratio: 16 / 10;
-  background: var(--surface);
+  background: var(--offwhite);
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 10px;
 }
 
 .zi-laptop-base {
   height: 10px;
-  background: #D4D4D8;
+  background: linear-gradient(90deg, var(--lavender) 0%, var(--pink) 100%);
   border-radius: 0 0 var(--frame-radius) var(--frame-radius);
   margin: 0 -3%;
   display: flex;
@@ -510,23 +596,23 @@ button {
 .zi-laptop-notch {
   width: 18%;
   height: 3px;
-  background: #A1A1AA;
+  background: rgba(135, 59, 255, 0.35);
   border-radius: 0 0 3px 3px;
 }
 
 .zi-phone {
-  width: 138px;
-  background: var(--slate);
+  width: 140px;
+  background: linear-gradient(145deg, #1E1A3B 0%, #141129 100%);
   border-radius: var(--frame-radius);
   padding: 8px;
-  border: 1px solid #3D3843;
+  border: 1px solid rgba(53, 213, 242, 0.35);
   box-shadow: var(--frame-shadow);
 }
 
 .zi-phone-island {
   width: 36px;
   height: 6px;
-  background: #242428;
+  background: #2C2752;
   border-radius: 999px;
   margin: 2px auto 6px;
 }
@@ -534,8 +620,8 @@ button {
 .zi-phone-screen {
   position: relative;
   aspect-ratio: 9 / 17;
-  background: var(--surface);
-  border-radius: 8px;
+  background: var(--offwhite);
+  border-radius: 12px;
   overflow: hidden;
 }
 
@@ -553,34 +639,34 @@ button {
   place-items: center;
   padding: var(--s2);
   text-align: center;
-  background: #F1F3F8;
+  background: linear-gradient(135deg, rgba(220, 203, 255, 0.4) 0%, rgba(245, 223, 255, 0.5) 100%);
 }
 
 .zi-add-tag {
   font-family: 'DM Mono', monospace;
   font-size: 11px;
-  color: var(--muted);
-  background: var(--surface);
+  color: var(--purple);
+  background: rgba(255, 255, 255, 0.85);
   border: 1px solid var(--border);
-  padding: 0.35rem 0.55rem;
-  border-radius: 4px;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
 }
 
 .zi-mini-screen-label {
   position: absolute;
   inset: auto 0 0 0;
-  padding: 0.4rem 0.55rem;
-  background: var(--text);
-  color: var(--bg);
+  padding: 0.42rem 0.6rem;
+  background: linear-gradient(90deg, var(--blue) 0%, var(--purple) 100%);
+  color: #FFFFFF;
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .zi-mini-screen-label small {
-  color: #D4D4D8;
+  color: var(--cyan);
   font-size: 10px;
 }
 
@@ -598,8 +684,8 @@ button {
 
 .zi-project-title {
   font-size: clamp(2.15rem, 4.2vw, 3.6rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  font-weight: 900;
+  letter-spacing: -0.04em;
   line-height: 1.02;
   margin: 0;
 }
@@ -615,19 +701,19 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.55rem 1rem;
-  border: 1px solid var(--navy);
-  background: var(--navy);
+  padding: 0.6rem 1.1rem;
+  background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
   color: #FFFFFF;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   border-radius: 999px;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 10px 22px rgba(37, 139, 255, 0.24);
+  transition: transform 0.18s ease, filter 0.18s ease;
 }
 
 .zi-link-pill:hover {
-  background: var(--slate);
-  border-color: var(--slate);
+  filter: brightness(1.08);
+  transform: translateY(-1px);
 }
 
 .zi-link-pill:active {
@@ -638,10 +724,11 @@ button {
   font-family: 'DM Mono', monospace;
   font-size: 11px;
   color: var(--muted);
-  border: 1px dashed var(--border);
-  padding: 0.5rem 0.75rem;
-  border-radius: 6px;
+  border: 1px dashed rgba(135, 59, 255, 0.35);
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
   background: var(--surface);
+  backdrop-filter: blur(8px);
 }
 
 .zi-project-grid {
@@ -649,6 +736,16 @@ button {
   grid-template-columns: 0.85fr 1.15fr;
   gap: var(--s5);
   align-items: center;
+}
+
+.zi-project-story {
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: var(--frame-border);
+  border-radius: var(--frame-radius);
+  padding: var(--s3);
+  box-shadow: var(--frame-shadow);
 }
 
 .zi-story-block {
@@ -666,17 +763,18 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s1);
-  margin-top: var(--s3);
+  margin-top: var(--s2);
 }
 
 .zi-tech-tag {
   font-family: 'DM Mono', monospace;
   font-size: 11px;
-  padding: 0.35rem 0.65rem;
-  border: 1px solid var(--border);
-  background: var(--surface);
+  font-weight: 500;
+  padding: 0.38rem 0.8rem;
+  border: 1px solid rgba(37, 139, 255, 0.25);
+  background: linear-gradient(135deg, rgba(220, 203, 255, 0.45) 0%, rgba(245, 223, 255, 0.55) 100%);
   color: var(--text);
-  border-radius: 5px;
+  border-radius: 999px;
 }
 
 .zi-project-devices {
@@ -693,12 +791,12 @@ button {
   margin-top: var(--s2);
   margin-left: auto;
   width: fit-content;
-  background: var(--text);
-  color: var(--bg);
-  border: var(--frame-border);
+  background: linear-gradient(135deg, #1E1A3B 0%, #2D1F5E 100%);
+  color: var(--offwhite);
+  border: 1px solid rgba(53, 213, 242, 0.4);
   border-radius: var(--frame-radius);
   box-shadow: var(--frame-shadow);
-  padding: 0.75rem 1.1rem;
+  padding: 0.8rem 1.25rem;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
@@ -708,7 +806,7 @@ button {
   font-family: 'DM Mono', monospace;
   font-size: 10px;
   letter-spacing: 0.08em;
-  color: #A1A1AA;
+  color: var(--cyan);
 }
 
 .zi-how-built-card strong {
@@ -717,7 +815,7 @@ button {
 
 .zi-how-built-card small {
   font-size: 11px;
-  color: #D4D4D8;
+  color: var(--lavender);
 }
 
 /* =========================================================
@@ -725,8 +823,8 @@ button {
    ========================================================= */
 .zi-section-title {
   font-size: clamp(1.95rem, 3.8vw, 3.2rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-weight: 900;
+  letter-spacing: -0.035em;
   line-height: 1.06;
   margin: 0 0 var(--s1);
 }
@@ -746,17 +844,19 @@ button {
 
 .zi-layer-card {
   background: var(--surface);
-  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: var(--frame-border);
   padding: var(--s3);
   border-radius: var(--frame-radius);
+  box-shadow: var(--frame-shadow);
   display: flex;
   flex-direction: column;
   gap: var(--s2);
 }
 
 .zi-layer-card--data {
-  border-color: var(--text);
-  box-shadow: var(--frame-shadow);
+  border-color: var(--purple);
 }
 
 .zi-layer-top {
@@ -779,7 +879,7 @@ button {
 .zi-code-window,
 .zi-code-shell {
   background: var(--code-bg);
-  border: var(--frame-border);
+  border: 1px solid rgba(53, 213, 242, 0.32);
   border-radius: var(--frame-radius);
   box-shadow: var(--frame-shadow);
   overflow: hidden;
@@ -794,21 +894,22 @@ button {
   align-items: center;
   gap: 6px;
   padding: 0.55rem 0.75rem;
-  background: #1A1A1F;
-  border-bottom: 1px solid #2A2A2E;
+  background: #251F47;
+  border-bottom: 1px solid rgba(220, 203, 255, 0.16);
 }
 
 .zi-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #3F3F46;
+  background: var(--cyan);
+  opacity: 0.75;
 }
 
 .zi-code-title {
   font-family: 'DM Mono', monospace;
   font-size: 11px;
-  color: #A1A1AA;
+  color: var(--lavender);
   margin-left: 0.4rem;
 }
 
@@ -818,7 +919,7 @@ button {
   font-family: 'DM Mono', monospace;
   font-size: 11px;
   line-height: 1.5;
-  color: #E4E4E7;
+  color: var(--offwhite);
   overflow-x: auto;
 }
 
@@ -836,15 +937,20 @@ button {
   display: grid;
   grid-template-columns: 56px 1fr;
   gap: var(--s2);
-  padding: var(--s3) 0;
-  border-top: 1px solid var(--border);
+  padding: var(--s3);
+  margin-bottom: var(--s2);
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  border: var(--frame-border);
+  border-radius: var(--frame-radius);
+  box-shadow: var(--frame-shadow);
 }
 
 .zi-year {
   font-family: 'DM Mono', monospace;
   font-size: 13px;
-  font-weight: 500;
-  color: var(--text);
+  font-weight: 700;
+  color: var(--purple);
 }
 
 .zi-location {
@@ -871,9 +977,9 @@ button {
 .zi-clear-btn {
   background: none;
   border: none;
-  color: var(--accent);
+  color: var(--purple);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   transition: opacity 0.18s ease, transform 0.15s ease;
 }
 
@@ -890,18 +996,19 @@ button {
 
 .zi-tool-btn {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: var(--frame-border);
   color: var(--text);
-  padding: 0.45rem 0.75rem;
+  padding: 0.45rem 0.9rem;
   font-size: 13px;
-  font-weight: 500;
-  border-radius: 6px;
-  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease,
+  font-weight: 600;
+  border-radius: 999px;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease,
     transform 0.15s ease;
 }
 
 .zi-tool-btn:hover {
-  border-color: var(--text);
+  border-color: var(--blue);
+  transform: translateY(-1px);
 }
 
 .zi-tool-btn:active {
@@ -909,9 +1016,10 @@ button {
 }
 
 .zi-tool-btn.is-active {
-  background: var(--amber);
-  color: var(--navy);
-  border-color: var(--amber);
+  background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 8px 18px rgba(135, 59, 255, 0.25);
 }
 
 .zi-highlight-projects {
@@ -920,14 +1028,15 @@ button {
 }
 
 .zi-mini-proj {
-  padding: 0.85rem var(--s2);
+  padding: 0.95rem var(--s2);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  backdrop-filter: blur(12px);
+  border: var(--frame-border);
+  border-radius: 14px;
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  transition: border-color 0.2s ease, opacity 0.2s ease;
+  transition: border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .zi-mini-proj strong {
@@ -941,8 +1050,9 @@ button {
 }
 
 .zi-mini-proj.is-highlighted {
-  border-color: var(--text);
+  border-color: var(--blue);
   border-width: 2px;
+  transform: translateX(4px);
 }
 
 .zi-mini-proj.is-dimmed {
@@ -950,7 +1060,7 @@ button {
 }
 
 /* =========================================================
-   SCENE 7: CONTACT (BLACK SCREEN)
+   SCENE 7: CONTACT (VIBRANT FUTURISTIC FINALE)
    ========================================================= */
 .zi-contact-layout {
   min-height: calc(100vh - 96px);
@@ -962,11 +1072,11 @@ button {
 
 .zi-contact-headline {
   font-size: clamp(2.35rem, 5.5vw, 4.75rem);
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: -0.04em;
   line-height: 1.02;
   margin: 0 0 var(--s4);
-  color: #F6F7FB;
+  color: var(--offwhite);
 }
 
 .zi-contact-actions {
@@ -979,18 +1089,20 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: var(--amber);
-  color: var(--navy);
-  border: 1px solid var(--amber);
-  padding: 0.85rem 1.25rem;
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--blue) 100%);
+  color: #16152B;
+  border: none;
+  padding: 0.9rem 1.4rem;
   font-size: 14px;
-  font-weight: 700;
-  border-radius: 6px;
-  transition: opacity 0.18s ease, transform 0.15s ease;
+  font-weight: 800;
+  border-radius: 999px;
+  box-shadow: 0 12px 28px rgba(53, 213, 242, 0.3);
+  transition: transform 0.18s ease, filter 0.18s ease;
 }
 
 .zi-btn-accent:hover {
-  opacity: 0.92;
+  filter: brightness(1.06);
+  transform: translateY(-1px);
 }
 
 .zi-btn-accent:active {
@@ -1001,18 +1113,20 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background: transparent;
-  color: #F6F7FB;
-  border: 1px solid #3B517E;
-  padding: 0.85rem 1.15rem;
+  background: rgba(248, 248, 255, 0.08);
+  backdrop-filter: blur(10px);
+  color: var(--offwhite);
+  border: 1px solid rgba(220, 203, 255, 0.28);
+  padding: 0.85rem 1.25rem;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   border-radius: 999px;
-  transition: border-color 0.18s ease, transform 0.15s ease;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.15s ease;
 }
 
 .zi-btn-outline-dark:hover {
-  border-color: var(--amber);
+  border-color: var(--cyan);
+  background: rgba(53, 213, 242, 0.14);
 }
 
 .zi-btn-outline-dark:active {
@@ -1025,8 +1139,9 @@ button {
 }
 
 .zi-enquiry-card {
-  background: var(--slate);
-  border: 1px solid #3D3843;
+  background: rgba(27, 23, 52, 0.86);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(220, 203, 255, 0.24);
   padding: var(--s3);
   border-radius: var(--frame-radius);
 }
@@ -1034,7 +1149,7 @@ button {
 .zi-enquiry-sub {
   margin: 0 0 var(--s2);
   font-size: 13px;
-  color: #A1A1AA;
+  color: var(--lavender);
 }
 
 .zi-enquiry-card .form-field {
@@ -1045,7 +1160,7 @@ button {
   display: block;
   font-size: 12px;
   font-weight: 500;
-  color: #E4E4E7;
+  color: var(--offwhite);
   margin-bottom: 0.3rem;
 }
 
@@ -1053,11 +1168,11 @@ button {
 .zi-enquiry-card select,
 .zi-enquiry-card textarea {
   width: 100%;
-  background: var(--text);
-  color: var(--bg);
-  border: 1px solid #34343A;
-  border-radius: 6px;
-  padding: 0.55rem 0.7rem;
+  background: rgba(22, 18, 46, 0.9);
+  color: var(--offwhite);
+  border: 1px solid rgba(220, 203, 255, 0.28);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
   font-family: inherit;
   font-size: 13px;
 }
@@ -1065,7 +1180,7 @@ button {
 .zi-enquiry-card .field-error {
   margin: 0.25rem 0 0;
   font-size: 11px;
-  color: var(--accent);
+  color: var(--pink);
 }
 
 .zi-contact-wordmark {
@@ -1073,7 +1188,7 @@ button {
   font-weight: 900;
   letter-spacing: -0.05em;
   line-height: 0.85;
-  color: #213763;
+  color: rgba(220, 203, 255, 0.14);
   user-select: none;
   white-space: nowrap;
 }
@@ -1088,7 +1203,7 @@ button {
   }
 
   .zi-nav {
-    gap: 0.65rem;
+    gap: 0.5rem;
   }
 
   .zi-nav-link {
@@ -1131,7 +1246,7 @@ button {
 
   .zi-hero-laptop-anchor {
     position: static;
-    width: 190px;
+    width: 195px;
   }
 
   .zi-phone-anchor {
@@ -1146,7 +1261,9 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
   .zi-hero-letter,
-  .zi-portrait-enter {
+  .zi-portrait-enter,
+  .zi-float-orb,
+  .zi-float-ring {
     opacity: 1;
     transform: none;
     animation: none;

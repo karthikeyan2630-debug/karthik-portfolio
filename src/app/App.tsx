@@ -3,7 +3,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PORTFOLIO_PROJECTS } from '../data/portfolio';
 import TopBar from '../components/TopBar';
-import BackgroundArtwork from '../components/BackgroundArtwork';
 import SceneHero from '../components/scenes/SceneHero';
 import SceneProject from '../components/scenes/SceneProject';
 
@@ -255,7 +254,6 @@ export default function App() {
 
   return (
     <div className={`zi-root ${isStacked ? 'is-stacked' : 'is-pinned'}`}>
-      <BackgroundArtwork />
       <TopBar
         progress={progress}
         darkScene={!isStacked && activeScene === 6}
@@ -263,6 +261,12 @@ export default function App() {
         onSkipToWork={() => scrollToScene(1, 'scene-project-1')}
         onGoContact={() => scrollToScene(6, 'scene-contact')}
       />
+
+      <div className="zi-bg-decor" aria-hidden="true">
+        <span className="zi-blob zi-blob--1" />
+        <span className="zi-blob zi-blob--2" />
+        <span className="zi-blob zi-blob--3" />
+      </div>
 
       <main ref={stageRef} className="zi-stage">
         <section {...sceneProps(0, 'scene-hero', 'zi-scene--light')}>
