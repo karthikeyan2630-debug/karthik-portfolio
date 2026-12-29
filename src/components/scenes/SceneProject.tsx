@@ -115,6 +115,7 @@ export default function SceneProject({
           {showPhone && (
             <div className="zi-phone-anchor" data-zoom-target="project1-phone">
               <PhoneFrame
+                screenshotUrl={project.mobileScreenshotUrl}
                 alt={`${project.name} mobile view — transitions to Bingo-AI`}
                 missingNote="[ADD: mobile screenshot]"
               >

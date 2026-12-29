@@ -7,6 +7,7 @@ export interface PortfolioProject {
   built: string;
   technologies: string[];
   screenshotUrl?: string;
+  mobileScreenshotUrl?: string;
   screenshotNote: string;
   liveUrl?: string;
   liveNote?: string;
@@ -41,14 +42,16 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     id: 'bilzet',
     slot: 'Project 01',
     name: 'BILZET',
-    category: 'Billing & GST Platform',
+    category: 'Billing, GST & Business ERP Platform',
     problem:
-      'Businesses need a fast, trustworthy digital presence that converts visitors into enquiries without cluttered interfaces.',
+      'Small businesses struggle with fragmented tools for GST billing, customer khata, inventory tracking, and real-time profit visibility.',
     built:
-      'Responsive, performance-first web experience with clear visual hierarchy, modular React components, and streamlined user flows.',
+      'Full-featured ERP & POS web platform at bilzet.in featuring instant invoicing (New Bill / F2), Business Overview KPIs, Customer Khata receivables, inventory tracking, and responsive mobile workflows.',
     technologies: ['React', 'TypeScript', 'CSS3', 'Web Performance'],
+    screenshotUrl: '/images/bilzet-desktop.png',
+    mobileScreenshotUrl: '/images/bilzet-mobile.png',
     screenshotNote: '[ADD: real BILZET screenshot]',
-    liveNote: '[ADD: BILZET live URL]',
+    liveUrl: 'https://bilzet.in',
     codeNote: '[ADD: BILZET GitHub code URL]',
   },
   {

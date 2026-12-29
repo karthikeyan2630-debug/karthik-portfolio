@@ -1053,8 +1053,8 @@ button {
 
 .zi-laptop-screen {
   position: relative;
-  aspect-ratio: 16 / 10;
-  background: var(--offwhite);
+  aspect-ratio: 16 / 9.3;
+  background: #FFFFFF;
   overflow: hidden;
   border-radius: 10px;
 }
@@ -1107,7 +1107,9 @@ button {
 .zi-frame-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: top center;
+  background: #FFFFFF;
   display: block;
 }
 

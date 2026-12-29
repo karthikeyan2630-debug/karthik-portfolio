@@ -322,7 +322,7 @@ export default function SceneHero({ onSkipToWork, onGoSkills }: SceneHeroProps) 
                 <strong>01 · BILZET</strong>
                 <span className="zi-live-pill">
                   <i aria-hidden="true" />
-                  In Progress
+                  Live
                 </span>
                 <ArrowUpRight size={15} className="zi-bilzet-arrow" />
               </div>
