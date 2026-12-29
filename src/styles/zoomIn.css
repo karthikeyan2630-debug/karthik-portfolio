@@ -379,12 +379,12 @@ button {
   display: flex;
   justify-content: flex-start;
   align-items: flex-end;
-  padding-right: 4rem;
+  padding-right: 2.5rem;
 }
 
 .zi-portrait-wrap {
-  width: min(350px, 85%);
-  aspect-ratio: 1 / 1;
+  width: min(470px, 95%);
+  aspect-ratio: 4 / 5;
   background: transparent;
   border: none;
   overflow: visible;
@@ -396,14 +396,14 @@ button {
   object-fit: contain;
   object-position: bottom center;
   display: block;
-  filter: drop-shadow(0 20px 28px rgba(11, 11, 12, 0.22));
+  filter: drop-shadow(0 22px 32px rgba(11, 11, 12, 0.24));
 }
 
 .zi-hero-laptop-anchor {
   position: absolute;
-  right: 0;
-  bottom: -14px;
-  width: 210px;
+  right: -10px;
+  bottom: -10px;
+  width: 200px;
 }
 
 /* =========================================================
@@ -1080,7 +1080,7 @@ button {
   }
 
   .zi-portrait-wrap {
-    width: min(260px, 100%);
+    width: min(340px, 100%);
   }
 
   .zi-hero-laptop-anchor {
