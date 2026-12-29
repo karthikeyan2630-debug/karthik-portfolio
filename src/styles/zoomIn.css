@@ -1,11 +1,14 @@
 :root {
   --bg: #F7F7F8;
-  --text: #0B0B0C;
-  --muted: #66666D;
-  --accent: #E5383B;
+  --navy: #16284C;
+  --slate: #2C2830;
+  --amber: #FFB547;
+  --text: var(--navy);
+  --muted: #5A5660;
+  --accent: var(--amber);
   --border: #E2E2E6;
   --surface: #FFFFFF;
-  --code-bg: #111114;
+  --code-bg: var(--slate);
 
   /* Unified spacing scale */
   --s1: 0.5rem;
@@ -69,9 +72,9 @@ button {
 }
 
 .zi-topbar.is-dark {
-  background: var(--text);
+  background: var(--navy);
   color: var(--bg);
-  border-bottom-color: #242428;
+  border-bottom-color: var(--slate);
 }
 
 .zi-topbar-inner {
@@ -126,9 +129,16 @@ button {
 }
 
 .zi-nav-cta {
-  color: var(--accent);
+  background: var(--amber);
+  color: var(--navy);
   opacity: 1;
   font-weight: 600;
+  padding: 0.38rem 0.8rem;
+  border-radius: 6px;
+}
+
+.zi-nav-cta:hover {
+  opacity: 0.92;
 }
 
 .zi-progress-track {
@@ -366,8 +376,9 @@ button {
 }
 
 .zi-btn-primary:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--navy);
 }
 
 .zi-btn-primary:active {
@@ -416,10 +427,10 @@ button {
 }
 
 .zi-laptop-lid {
-  background: var(--text);
+  background: var(--slate);
   border-radius: var(--frame-radius) var(--frame-radius) 4px 4px;
   padding: 10px 10px 8px;
-  border: var(--frame-border);
+  border: 1px solid #3D3843;
 }
 
 .zi-laptop--sm .zi-laptop-lid {
@@ -470,10 +481,10 @@ button {
 
 .zi-phone {
   width: 138px;
-  background: var(--text);
+  background: var(--slate);
   border-radius: var(--frame-radius);
   padding: 8px;
-  border: var(--frame-border);
+  border: 1px solid #3D3843;
   box-shadow: var(--frame-shadow);
 }
 
@@ -580,8 +591,9 @@ button {
 }
 
 .zi-link-pill:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--navy);
 }
 
 .zi-link-pill:active {
@@ -863,9 +875,9 @@ button {
 }
 
 .zi-tool-btn.is-active {
-  background: var(--accent);
-  color: #FFFFFF;
-  border-color: var(--accent);
+  background: var(--amber);
+  color: var(--navy);
+  border-color: var(--amber);
 }
 
 .zi-highlight-projects {
@@ -933,12 +945,12 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: var(--accent);
-  color: #FFFFFF;
-  border: 1px solid var(--accent);
+  background: var(--amber);
+  color: var(--navy);
+  border: 1px solid var(--amber);
   padding: 0.85rem 1.25rem;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   border-radius: 6px;
   transition: opacity 0.18s ease, transform 0.15s ease;
 }
@@ -979,8 +991,8 @@ button {
 }
 
 .zi-enquiry-card {
-  background: #141418;
-  border: 1px solid #2A2A30;
+  background: var(--slate);
+  border: 1px solid #3D3843;
   padding: var(--s3);
   border-radius: var(--frame-radius);
 }
@@ -1027,7 +1039,7 @@ button {
   font-weight: 900;
   letter-spacing: -0.05em;
   line-height: 0.85;
-  color: #1D1D22;
+  color: #213763;
   user-select: none;
   white-space: nowrap;
 }
