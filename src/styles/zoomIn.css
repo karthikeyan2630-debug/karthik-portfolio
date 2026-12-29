@@ -1,14 +1,14 @@
 :root {
-  --bg: #F7F7F8;
   --navy: #16284C;
   --slate: #2C2830;
   --amber: #FFB547;
-  --text: var(--navy);
-  --muted: #5A5660;
+  --bg: var(--navy);
+  --text: #F5F2EC;
+  --muted: #B8BECB;
   --accent: var(--amber);
-  --border: #E2E2E6;
-  --surface: #FFFFFF;
-  --code-bg: var(--slate);
+  --border: #363C52;
+  --surface: var(--slate);
+  --code-bg: #1E1B22;
 
   /* Unified spacing scale */
   --s1: 0.5rem;
@@ -72,9 +72,9 @@ button {
 }
 
 .zi-topbar.is-dark {
-  background: var(--navy);
-  color: var(--bg);
-  border-bottom-color: var(--slate);
+  background: var(--slate);
+  color: var(--text);
+  border-bottom-color: #3D3843;
 }
 
 .zi-topbar-inner {
@@ -194,17 +194,19 @@ button {
 }
 
 .zi-scene--light {
-  background-color: var(--bg);
-  background-image: radial-gradient(rgba(22, 40, 76, 0.09) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-color: var(--navy);
+  background-image:
+    linear-gradient(to right, rgba(255, 181, 71, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 181, 71, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
   color: var(--text);
 }
 
 .zi-scene--dark {
-  background-color: var(--navy);
-  background-image: radial-gradient(rgba(255, 181, 71, 0.1) 1px, transparent 1px);
+  background-color: var(--slate);
+  background-image: radial-gradient(rgba(255, 181, 71, 0.14) 1px, transparent 1px);
   background-size: 28px 28px;
-  color: var(--bg);
+  color: var(--text);
 }
 
 .zi-scene-inner {
@@ -213,13 +215,13 @@ button {
   margin: 0 auto;
   padding: var(--s4) var(--s3);
   position: relative;
-  border-left: 1px solid rgba(22, 40, 76, 0.07);
-  border-right: 1px solid rgba(22, 40, 76, 0.07);
+  border-left: 1px solid rgba(255, 181, 71, 0.14);
+  border-right: 1px solid rgba(255, 181, 71, 0.14);
 }
 
 .zi-scene--dark .zi-scene-inner {
-  border-left-color: rgba(247, 247, 248, 0.08);
-  border-right-color: rgba(247, 247, 248, 0.08);
+  border-left-color: rgba(255, 181, 71, 0.18);
+  border-right-color: rgba(255, 181, 71, 0.18);
 }
 
 .zi-scene-fallback {
@@ -342,7 +344,7 @@ button {
   font-weight: 900;
   letter-spacing: -0.05em;
   line-height: 0.9;
-  color: #EAEAEF;
+  color: #1F3663;
   user-select: none;
   pointer-events: none;
   white-space: nowrap;
@@ -376,20 +378,18 @@ button {
 }
 
 .zi-btn-primary {
-  background: var(--text);
-  color: var(--bg);
-  border: 1px solid var(--text);
+  background: var(--amber);
+  color: var(--navy);
+  border: 1px solid var(--amber);
   padding: 0.85rem 1.35rem;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   border-radius: 6px;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  transition: opacity 0.2s ease, transform 0.15s ease;
 }
 
 .zi-btn-primary:hover {
-  background: var(--amber);
-  border-color: var(--amber);
-  color: var(--navy);
+  opacity: 0.92;
 }
 
 .zi-btn-primary:active {
@@ -529,7 +529,7 @@ button {
   place-items: center;
   padding: var(--s2);
   text-align: center;
-  background: #F1F1F4;
+  background: #221F26;
 }
 
 .zi-add-tag {
@@ -592,19 +592,17 @@ button {
   align-items: center;
   gap: 0.35rem;
   padding: 0.55rem 0.9rem;
-  border: 1px solid var(--text);
-  background: var(--text);
-  color: var(--bg);
+  border: 1px solid var(--amber);
+  background: var(--amber);
+  color: var(--navy);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   border-radius: 6px;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  transition: opacity 0.2s ease, transform 0.15s ease;
 }
 
 .zi-link-pill:hover {
-  background: var(--amber);
-  border-color: var(--amber);
-  color: var(--navy);
+  opacity: 0.92;
 }
 
 .zi-link-pill:active {
@@ -943,7 +941,7 @@ button {
   letter-spacing: -0.04em;
   line-height: 1.02;
   margin: 0 0 var(--s4);
-  color: var(--bg);
+  color: var(--text);
 }
 
 .zi-contact-actions {
@@ -979,8 +977,8 @@ button {
   align-items: center;
   gap: 0.4rem;
   background: transparent;
-  color: var(--bg);
-  border: 1px solid #34343A;
+  color: var(--text);
+  border: 1px solid #4A4552;
   padding: 0.85rem 1.15rem;
   font-size: 14px;
   font-weight: 500;
@@ -989,7 +987,7 @@ button {
 }
 
 .zi-btn-outline-dark:hover {
-  border-color: var(--bg);
+  border-color: var(--amber);
 }
 
 .zi-btn-outline-dark:active {
@@ -1050,7 +1048,7 @@ button {
   font-weight: 900;
   letter-spacing: -0.05em;
   line-height: 0.85;
-  color: #213763;
+  color: #393440;
   user-select: none;
   white-space: nowrap;
 }
